@@ -42,7 +42,7 @@ async function main() {
       supporterCountConfirmed: false,
       address: "Shiromeda, Addis Ababa, Ethiopia",
       paymentInstructions:
-        "Pay your contribution to the club's official account and keep the transaction reference. Then submit the reference and, if you can, a photo of the receipt. TODO: the club must add its official bank / Telebirr account details here before launch.",
+        "Pay your contribution to one of the club's official accounts:\n\nCommercial Bank of Ethiopia (CBE)\nAccount number: 1000590207741\n\ntelebirr\nPhone number: 0941284797\n\nKeep the transaction reference, then submit it here together with a photo of the receipt if you can.",
       seoTitle: "Shiromeda Tibeb FC — Official Club Website",
       seoDescription:
         "Official home of Shiromeda Tibeb FC, an Addis Ababa football club and academy founded in 2004 E.C. Teams from U7 to the Main Team, match centre, news, membership and sponsorship.",
