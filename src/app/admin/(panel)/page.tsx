@@ -57,7 +57,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         </ul>
       )}
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {c("members.view") && <Stat label="Active members" value={byStatus.ACTIVE ?? 0} href="/admin/members?status=ACTIVE" tone="green" />}
         {c("members.view") && <Stat label="Awaiting review" value={pendingReview} href="/admin/members?status=PAYMENT_SUBMITTED" tone={pendingReview ? "yellow" : undefined} />}
         {c("payments.verify") && <Stat label="Payments to verify" value={pendingPayments} href="/admin/payments" tone={pendingPayments ? "yellow" : undefined} />}

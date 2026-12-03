@@ -43,7 +43,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
           <div className="lg:col-span-6 lg:col-start-7">
             <Eyebrow className="mb-6 text-chalk/70">{[p.position && POSITION_LABEL[p.position], p.team?.name].filter(Boolean).join(" · ")}</Eyebrow>
             <SplitReveal as="h1" text={p.fullName} immediate className="display text-[length:var(--text-display-lg)]" />
-            <dl className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
+            <dl className="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-4">
               {p.team && (
                 <div>
                   <dt className="eyebrow text-chalk/50">Team</dt>
@@ -59,7 +59,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
               {p.season && <div><dt className="eyebrow text-chalk/50">Season</dt><dd className="mt-1">{p.season}</dd></div>}
             </dl>
             {totals && (
-              <div className="mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/10">
+              <div className="mt-10 grid gap-px sm:grid-cols-3 overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/10">
                 {Object.entries(totals).map(([k, v]) => (
                   <div key={k} className="bg-ink p-5">
                     <p className="eyebrow text-chalk/55">{k}</p>

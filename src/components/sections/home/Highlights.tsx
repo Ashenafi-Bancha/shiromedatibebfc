@@ -41,7 +41,7 @@ export function Highlights({ shots }: { shots: Shot[] }) {
           Photos & video
         </ButtonLink>
       </Container>
-      <motion.div style={{ x }} className="motion-reduce:!transform-none">
+      <motion.div style={{ x }} className="max-sm:!transform-none motion-reduce:!transform-none">
         <div
           ref={strip}
           data-cursor="Drag"
@@ -49,11 +49,11 @@ export function Highlights({ shots }: { shots: Shot[] }) {
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerLeave={onUp}
-          className="no-scrollbar flex select-none gap-4 overflow-x-auto px-4 sm:px-6 lg:px-10"
+          className="no-scrollbar flex select-none flex-col gap-4 px-4 sm:flex-row sm:overflow-x-auto sm:px-6 lg:px-10"
         >
           {shots.map((s, i) => (
-            <figure key={s.src} className={`group relative shrink-0 overflow-hidden rounded-[var(--radius-card)] ${s.w > s.h ? "h-[46vh] w-[70vw] sm:w-[48vw] lg:w-[36vw]" : "h-[46vh] w-[60vw] sm:w-[32vw] lg:w-[22vw]"} ${i % 2 ? "mt-10" : ""}`}>
-              <Image src={s.src} alt={s.alt} fill draggable={false} sizes="(min-width:1024px) 36vw, 70vw" className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out)] group-hover:scale-105" />
+            <figure key={s.src} className={`group relative shrink-0 overflow-hidden rounded-[var(--radius-card)] ${s.w > s.h ? "aspect-[4/3] w-full sm:aspect-auto sm:h-[46vh] sm:w-[48vw] lg:w-[36vw]" : "aspect-[4/5] w-full sm:aspect-auto sm:h-[46vh] sm:w-[32vw] lg:w-[22vw]"} ${i % 2 ? "sm:mt-10" : ""} ${i >= 4 ? "max-sm:hidden" : ""}`}>
+              <Image src={s.src} alt={s.alt} fill draggable={false} sizes="(min-width:1024px) 36vw, (min-width:640px) 48vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out)] group-hover:scale-105" />
               <figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-ink/90 to-transparent p-4 text-sm text-chalk/85 transition-transform duration-500 ease-[var(--ease-out)] group-hover:translate-y-0">
                 {s.alt}
               </figcaption>

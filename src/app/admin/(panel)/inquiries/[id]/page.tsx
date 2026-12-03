@@ -44,7 +44,7 @@ export default async function Inquiry({ params, searchParams }: { params: Promis
           <Panel title="Details">
             <dl className="space-y-2 text-sm">
               {rows.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[130px_1fr] gap-2"><dt className="text-chalk/50">{k}</dt><dd className="break-words">{v}</dd></div>
+                <div key={k} className="grid gap-0.5 sm:grid-cols-[130px_1fr] sm:gap-2"><dt className="text-chalk/50">{k}</dt><dd className="break-words">{v}</dd></div>
               ))}
             </dl>
           </Panel>

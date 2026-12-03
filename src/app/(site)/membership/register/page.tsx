@@ -16,7 +16,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
       <PageHero eyebrow="Membership registration" title="Become a member" lead="It takes about three minutes. After registering, you'll see the contribution amount and payment instructions in your member portal." />
       <section className="surface-light py-16 sm:py-24">
         <Container className="max-w-4xl">
-          <RegisterForm levels={levels.map((l) => ({ id: l.id, name: l.name, fee: l.fee, color: l.color, months: l.durationMonths }))} preselect={preselect} instructions={s?.paymentInstructions ?? ""} />
+          <RegisterForm levels={levels.map((l) => ({ id: l.id, name: l.name, fee: l.fee, color: l.color, months: l.durationMonths }))} preselect={preselect} instructions={s?.paymentInstructions ?? ""} cbe={s?.cbeAccount ?? ""} telebirr={s?.telebirrNumber ?? ""} />
         </Container>
       </section>
     </>

@@ -85,3 +85,15 @@ for (const [file, [name, kind]] of Object.entries(supporters)) {
   const info = await img.webp({ quality: 86, alphaQuality: 100 }).toFile(path.join(SUP_OUT, `${name}.webp`));
   console.log("supporter", name, info.width, info.height);
 }
+
+// Payment provider logos (images/accounts → public/images/accounts).
+const ACC_OUT = path.join(OUT, "accounts");
+mkdirSync(ACC_OUT, { recursive: true });
+for (const name of ["cbe", "telebirr"]) {
+  const info = await sharp(path.join(SRC, "accounts", `${name}.jpg`))
+    .trim({ threshold: 18 })
+    .resize({ width: 480, height: 240, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 88 })
+    .toFile(path.join(ACC_OUT, `${name}.webp`));
+  console.log("account logo", name, info.width, info.height);
+}

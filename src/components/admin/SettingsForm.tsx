@@ -53,7 +53,9 @@ export function SettingsForm({ v }: { v: Record<string, string> }) {
       <fieldset className={section}>
         <legend className="sr-only">Payments & SEO</legend>
         <p className={h}>Payments & SEO</p>
-        <TextArea name="paymentInstructions" label="Payment instructions (membership & donations)" defaultValue={s.paymentInstructions} state={state} rows={6} className="md:col-span-2" hint="Bank / telebirr account details. Shown to members and donors." />
+        <Field name="cbeAccount" label="CBE account number" inputMode="numeric" defaultValue={s.cbeAccount} state={state} hint="Shown with the CBE logo and a copy button. Leave empty to hide." />
+        <Field name="telebirrNumber" label="telebirr number" inputMode="tel" defaultValue={s.telebirrNumber} state={state} hint="Shown with the telebirr logo and a copy button. Leave empty to hide." />
+        <TextArea name="paymentInstructions" label="Extra payment note (membership & donations)" defaultValue={s.paymentInstructions} state={state} rows={3} className="md:col-span-2" hint="Short note shown under the account cards, e.g. what to write as the transfer reason." />
         <Field name="seoTitle" label="Default SEO title" maxLength={70} defaultValue={s.seoTitle} state={state} />
         <Field name="seoDescription" label="Default SEO description" maxLength={170} defaultValue={s.seoDescription} state={state} />
       </fieldset>

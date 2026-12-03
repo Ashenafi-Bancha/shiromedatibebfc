@@ -46,12 +46,12 @@ export function Pathway({ teams }: { teams: T[] }) {
         </div>
         <p className="max-w-sm text-chalk/65">Six categories, one thread. Players move up as they grow, guided by the same values from U7 to the Main Team.</p>
       </Container>
-      <div ref={track} className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:px-6 lg:snap-none lg:gap-6 lg:overflow-visible lg:px-10" data-cursor="Drag">
+      <div ref={track} className="no-scrollbar flex flex-col gap-5 px-4 pb-4 sm:flex-row sm:snap-x sm:snap-mandatory sm:gap-4 sm:overflow-x-auto sm:px-6 lg:snap-none lg:gap-6 lg:overflow-visible lg:px-10" data-cursor="Drag">
         {teams.map((t, i) => (
           <Link
             key={t.slug}
             href={`/teams/${t.slug}`}
-            className={`group relative flex w-[82vw] shrink-0 snap-start flex-col overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-ink-2 sm:w-[46vw] lg:w-[30vw] ${t.isMainTeam ? "lg:w-[42vw]" : ""}`}
+            className={`group relative flex w-full shrink-0 snap-start flex-col overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-ink-2 sm:w-[46vw] lg:w-[30vw] ${t.isMainTeam ? "lg:w-[42vw]" : ""}`}
           >
             <div className="relative aspect-[4/3] overflow-hidden lg:aspect-[16/11]">
               {t.photoUrl && (
@@ -66,7 +66,7 @@ export function Pathway({ teams }: { teams: T[] }) {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="eyebrow text-sky">{t.ageCategory}</p>
-                  <h3 className={`display mt-1 text-6xl ${t.isMainTeam ? "text-yellow" : ""}`}>{t.name}</h3>
+                  <h3 className={`display mt-1 text-5xl sm:text-6xl ${t.isMainTeam ? "text-yellow" : ""}`}>{t.name}</h3>
                 </div>
                 <ArrowUpRight className="h-7 w-7 shrink-0 text-chalk/40 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-yellow" aria-hidden />
               </div>

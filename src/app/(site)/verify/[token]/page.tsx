@@ -39,7 +39,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ token: 
             <>
               {isValid ? <ShieldCheck className="mx-auto mt-6 h-14 w-14 text-green" aria-hidden /> : <ShieldX className="mx-auto mt-6 h-14 w-14 text-danger" aria-hidden />}
               <h1 className="display mt-4 text-5xl">{isValid ? "Valid member" : "Not currently valid"}</h1>
-              <dl className="mt-8 grid grid-cols-2 gap-4 text-left">
+              <dl className="mt-8 grid gap-4 text-left sm:grid-cols-2">
                 <div><dt className="eyebrow text-chalk/50">Member no.</dt><dd className="mt-1 font-mono">{m.memberNumber}</dd></div>
                 <div><dt className="eyebrow text-chalk/50">Level</dt><dd className="mt-1" style={{ color: m.level.color }}>{m.level.name}</dd></div>
                 {m.showNameOnVerify && <div className="col-span-2"><dt className="eyebrow text-chalk/50">Name</dt><dd className="display mt-1 text-3xl">{m.fullName}</dd></div>}

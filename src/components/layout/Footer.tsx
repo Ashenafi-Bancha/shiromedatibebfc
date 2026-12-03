@@ -71,7 +71,7 @@ export async function Footer() {
             </ButtonLink>
           </div>
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-10 lg:col-span-6 lg:col-start-7">
+        <nav aria-label="Footer" className="grid gap-10 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
           <div>
             <p className="eyebrow mb-5 text-chalk/50">Club</p>
             <ul className="space-y-3">

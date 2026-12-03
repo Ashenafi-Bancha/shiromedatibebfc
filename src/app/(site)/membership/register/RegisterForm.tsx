@@ -1,5 +1,6 @@
 "use client";
 
+import { PaymentAccounts } from "@/components/sections/PaymentAccounts";
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { motion } from "framer-motion";
@@ -11,7 +12,7 @@ import { birr, EASE } from "@/lib/site";
 
 type L = { id: string; name: string; fee: number; color: string; months: number };
 
-export function RegisterForm({ levels, preselect, instructions }: { levels: L[]; preselect?: string; instructions: string }) {
+export function RegisterForm({ levels, preselect, instructions, cbe, telebirr }: { levels: L[]; preselect?: string; instructions: string; cbe: string; telebirr: string }) {
   const [state, action] = useActionState(registerMember, initialState);
   const [levelId, setLevelId] = useState(state.values?.levelId ?? preselect ?? levels[0]?.id ?? "");
   const level = levels.find((l) => l.id === levelId);
@@ -39,8 +40,9 @@ export function RegisterForm({ levels, preselect, instructions }: { levels: L[];
           <motion.div key={level.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE }} className="mt-5 rounded-[var(--radius-card)] bg-weave p-5 text-chalk">
             <p className="eyebrow text-yellow">Your contribution</p>
             <p className="display mt-1 text-4xl">{birr(level.fee)} <span className="text-xl text-chalk/60">/ {level.months === 12 ? "year" : `${level.months} months`}</span></p>
-            {instructions && <p className="mt-3 whitespace-pre-line text-sm text-chalk/70">{instructions}</p>}
-            <p className="mt-3 text-xs text-chalk/50">You will submit your payment reference from your member portal after registering.</p>
+            <div className="mt-6">
+              <PaymentAccounts stacked tone="dark" receipt="portal" amount={birr(level.fee)} cbe={cbe} telebirr={telebirr} note={instructions} />
+            </div>
           </motion.div>
         )}
       </fieldset>

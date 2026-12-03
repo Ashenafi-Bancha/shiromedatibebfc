@@ -223,6 +223,8 @@ const settingsSchema = z.object({
   telegram: urlOrNull,
   x: urlOrNull,
   paymentInstructions: z.string().trim().max(3000),
+  cbeAccount: z.string().trim().regex(/^[0-9 ]{0,30}$/, "Digits only").transform((v) => v.replace(/\s/g, "")),
+  telebirrNumber: z.string().trim().regex(/^\+?[0-9 ]{0,20}$/, "Digits only").transform((v) => v.replace(/\s/g, "")),
   seoTitle: z.string().trim().max(70).transform((v) => v || null),
   seoDescription: z.string().trim().max(170).transform((v) => v || null),
 });

@@ -52,9 +52,9 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
 
       {stats && (
         <section className="border-y border-white/10 bg-ink-2 text-chalk" aria-label="Season record">
-          <Container className="grid grid-cols-3 sm:grid-cols-6">
+          <Container className="grid sm:grid-cols-3 lg:grid-cols-6">
             {Object.entries(stats).map(([k, v]) => (
-              <div key={k} className="border-r border-white/10 px-4 py-6 last:border-r-0">
+              <div key={k} className="flex items-baseline justify-between border-b border-white/10 px-1 py-4 last:border-b-0 sm:block sm:border-b-0 sm:border-r sm:px-4 sm:py-6 sm:last:border-r-0">
                 <p className="eyebrow text-chalk/55">{k}</p>
                 <p className="display mt-1 text-4xl">{v}</p>
               </div>
@@ -140,7 +140,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
         <section className="bg-ink py-20 text-chalk">
           <Container>
             <h2 className="display text-5xl">Gallery</h2>
-            <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
               {media.filter((m) => m.kind === "PHOTO").map((m) => (
                 <div key={m.id} className="relative aspect-square overflow-hidden rounded-[var(--radius-card)]">
                   <Image src={m.url} alt={m.alt || m.caption || team.name} fill sizes="25vw" className="object-cover" />

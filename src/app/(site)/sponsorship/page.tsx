@@ -23,7 +23,7 @@ export default async function SponsorshipPage({ searchParams }: { searchParams: 
 
       <section className="bg-ink pb-24 text-chalk">
         <Container>
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/10 lg:grid-cols-4">
+          <dl className="grid gap-px sm:grid-cols-2 overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/10 lg:grid-cols-4">
             {[
               { k: "Founded", v: s?.foundedLabel ?? "2004 E.C." },
               { k: "Teams", v: <Counter to={teams.length || 6} /> },

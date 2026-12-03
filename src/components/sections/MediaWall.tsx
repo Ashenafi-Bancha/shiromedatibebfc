@@ -31,7 +31,7 @@ export function MediaWall({ photos }: { photos: Photo[] }) {
 
   return (
     <>
-      <ul className="mt-8 columns-2 gap-3 md:columns-3 lg:columns-4">
+      <ul className="mt-8 columns-1 gap-3 sm:columns-2 md:columns-3 lg:columns-4">
         {photos.map((p, i) => (
           <li key={p.src + i} className="mb-3 break-inside-avoid">
             <button type="button" onClick={() => setOpen(i)} className="group relative block w-full overflow-hidden rounded-[var(--radius-card)]" data-cursor="View" aria-label={`Open photo: ${p.alt}`}>

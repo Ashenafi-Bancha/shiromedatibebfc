@@ -28,22 +28,22 @@ export function Intro({ text, supporters, teamCount, founded }: { text: string; 
           <FadeIn delay={0.15} className="mt-8 max-w-2xl text-lg leading-relaxed text-weave/75 sm:text-xl">
             {text}
           </FadeIn>
-          <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-weave/10 bg-weave/10 sm:grid-cols-4">
+          <dl className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-weave/10 bg-weave/10 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { k: "Teams", v: <Counter to={teamCount} /> },
               { k: "Supporters", v: supporters ? <Counter to={supporters} suffix="+" /> : "—" },
               { k: "Founded", v: founded },
               { k: "Main team league", v: "Addis Ababa" },
             ].map((s) => (
-              <div key={s.k} className="bg-chalk p-5">
+              <div key={s.k} className="flex items-baseline justify-between gap-4 bg-chalk p-5 sm:block">
                 <dt className="eyebrow text-weave/55">{s.k}</dt>
-                <dd className="display mt-2 text-3xl text-weave sm:text-4xl">{s.v}</dd>
+                <dd className="display text-right text-3xl text-weave sm:mt-2 sm:text-left sm:text-4xl">{s.v}</dd>
               </div>
             ))}
           </dl>
-          <div className="mt-12 grid grid-cols-5 gap-4">
-            <RevealImage src="/images/academy-trio.webp" alt="Three young Shiromeda Tibeb academy players posing together on the pitch" sizes="(min-width:1024px) 35vw, 60vw" className="col-span-3 aspect-[4/3] rounded-[var(--radius-card)]" parallax={6} />
-            <RevealImage src="/images/coach-1.webp" alt="A Shiromeda Tibeb coach on the training pitch" sizes="(min-width:1024px) 22vw, 40vw" className="col-span-2 mt-16 aspect-[3/4] rounded-[var(--radius-card)]" direction="left" parallax={10} />
+          <div className="mt-12 grid gap-4 sm:grid-cols-5">
+            <RevealImage src="/images/academy-trio.webp" alt="Three young Shiromeda Tibeb academy players posing together on the pitch" sizes="(min-width:1024px) 35vw, 60vw" className="aspect-[4/3] sm:col-span-3 rounded-[var(--radius-card)]" parallax={6} />
+            <RevealImage src="/images/coach-1.webp" alt="A Shiromeda Tibeb coach on the training pitch" sizes="(min-width:1024px) 22vw, 40vw" className="aspect-[4/3] sm:col-span-2 sm:mt-16 sm:aspect-[3/4] rounded-[var(--radius-card)]" direction="left" parallax={10} />
           </div>
           <FadeIn className="mt-10">
             <ButtonLink href="/about" variant="dark" arrow>

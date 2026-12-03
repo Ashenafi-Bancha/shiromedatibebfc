@@ -55,7 +55,7 @@ export default async function SupportersPage() {
                   </span>
                 </p>
               </div>
-              <FadeIn className="relative -mx-[var(--gutter,1.5rem)] mt-14 sm:mx-0">
+              <FadeIn className="relative -mx-4 mt-14 sm:mx-0">
                 <div
                   className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-chalk to-transparent sm:w-28"
                   aria-hidden
@@ -225,7 +225,7 @@ function LogoGrid({
   return (
     <div>
       <h2 className="display text-[length:var(--text-display-sm)]">{title}</h2>
-      <ul className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-weave/10 bg-weave/10 sm:grid-cols-3 lg:grid-cols-5">
+      <ul className="mt-8 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-weave/10 bg-weave/10 sm:grid-cols-3 lg:grid-cols-5">
         {items.map((s) => (
           <li
             key={s.id}

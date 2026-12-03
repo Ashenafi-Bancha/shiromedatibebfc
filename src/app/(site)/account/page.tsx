@@ -1,3 +1,4 @@
+import { PaymentAccounts } from "@/components/sections/PaymentAccounts";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -86,7 +87,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               <div className="rounded-[var(--radius-card)] border border-dashed border-white/15 p-6">
                 <h2 className="display text-3xl">Your member ID</h2>
                 <p className="mt-2 text-sm text-chalk/65">Your digital ID is issued as soon as membership staff verify your payment and approve your membership.</p>
-                <ol className="mt-5 grid grid-cols-3 gap-2 text-center text-xs">
+                <ol className="mt-5 grid gap-2 text-center text-xs sm:grid-cols-3">
                   {["Registered", "Payment submitted", "Approved"].map((t, i) => {
                     const done = i === 0 || (i === 1 && ["PAYMENT_SUBMITTED", "UNDER_REVIEW"].includes(m.status));
                     return <li key={t} className={`rounded-full border px-2 py-2 ${done ? "border-green text-green" : "border-white/15 text-chalk/50"}`}>{t}</li>;
@@ -99,8 +100,10 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               <div className="rounded-[var(--radius-card)] border border-yellow/40 bg-yellow/[0.06] p-6">
                 <h2 className="display text-3xl">{m.status === "RENEWAL_PENDING" ? "Renewal contribution" : "Pay your contribution"}</h2>
                 <p className="display mt-2 text-5xl text-yellow">{birr(m.level.fee)}</p>
-                <p className="mt-3 whitespace-pre-line text-sm text-chalk/75">{s?.paymentInstructions}</p>
-                <div className="mt-6"><PaymentForm fee={m.level.fee} /></div>
+                <div className="mt-6">
+                  <PaymentAccounts stacked tone="dark" amount={birr(m.level.fee)} cbe={s?.cbeAccount} telebirr={s?.telebirrNumber} note={s?.paymentInstructions} />
+                </div>
+                <div className="mt-8"><PaymentForm fee={m.level.fee} /></div>
               </div>
             )}
 
@@ -126,7 +129,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           <aside className="space-y-6 lg:col-span-5">
             <div className="rounded-[var(--radius-card)] border border-white/10 p-6">
               <h2 className="display text-3xl">Membership</h2>
-              <dl className="mt-4 grid grid-cols-2 gap-4 text-sm">
+              <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
                 <div><dt className="eyebrow text-chalk/50">Level</dt><dd className="mt-1">{m.level.name}</dd></div>
                 <div><dt className="eyebrow text-chalk/50">Status</dt><dd className="mt-1">{STATUS_LABEL[m.status]}</dd></div>
                 <div><dt className="eyebrow text-chalk/50">Registered</dt><dd className="mt-1">{formatDate(m.createdAt)}</dd></div>

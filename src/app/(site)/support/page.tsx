@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PaymentAccounts } from "@/components/sections/PaymentAccounts";
 import Image from "next/image";
 import Link from "next/link";
 import { getCampaigns, getSettings } from "@/server/queries";
@@ -49,16 +50,20 @@ export default async function SupportPage() {
       </section>
       <section className="surface-light py-20 sm:py-28" id="give">
         <Container className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-6">
             <h2 className="display text-[length:var(--text-display-md)]">General contribution</h2>
-            <p className="mt-6 whitespace-pre-line text-weave/75">{s?.paymentInstructions}</p>
-            <ol className="mt-8 space-y-3 text-sm">
-              {["Pay through your bank, Telebirr or CBE Birr.", "Keep the transaction reference.", "Submit it here with a photo of the receipt if you have one.", "Finance staff verify it and you're acknowledged."].map((t, i) => (
-                <li key={t} className="flex gap-3"><span className="font-mono text-sky-deep">{String(i + 1).padStart(2, "0")}</span>{t}</li>
-              ))}
-            </ol>
+            <p className="mt-4 text-weave/70">Copy an account number, transfer from your phone or at a branch, then send us your receipt with the form.</p>
+            <div className="mt-10">
+              <PaymentAccounts cbe={s?.cbeAccount} telebirr={s?.telebirrNumber} note={s?.paymentInstructions} />
+            </div>
           </div>
-          <div className="lg:col-span-7 lg:col-start-6"><DonationForm /></div>
+          <div className="lg:col-span-5 lg:col-start-8">
+            <div className="lg:sticky lg:top-28">
+              <h3 className="display text-4xl">Send your receipt</h3>
+              <p className="mb-8 mt-2 text-sm text-weave/65">Every verified gift is acknowledged.</p>
+              <DonationForm />
+            </div>
+          </div>
         </Container>
       </section>
       {past.length > 0 && (

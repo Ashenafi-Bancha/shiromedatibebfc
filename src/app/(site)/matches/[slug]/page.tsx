@@ -71,10 +71,10 @@ export default async function MatchPage({ params }: { params: Promise<{ slug: st
                 <h2 className="display text-4xl">Match events</h2>
                 <ol className="mt-6 divide-y divide-weave/10 border-y border-weave/10">
                   {m.events.map((e) => (
-                    <li key={e.id} className="grid grid-cols-[60px_140px_1fr] py-3 text-sm">
+                    <li key={e.id} className="grid grid-cols-[48px_1fr] gap-x-3 gap-y-1 py-3 text-sm sm:grid-cols-[60px_140px_1fr] sm:gap-0">
                       <span className="font-mono">{e.minute}&apos;</span>
-                      <span className="eyebrow">{EVENT_LABEL[e.type] ?? e.type}</span>
-                      <span>{e.player ? (e.player.published ? <Link className="link-underline" href={`/players/${e.player.slug}`}>{e.player.fullName}</Link> : e.player.fullName) : e.note}</span>
+                      <span className="eyebrow self-center">{EVENT_LABEL[e.type] ?? e.type}</span>
+                      <span className="col-start-2 sm:col-start-auto">{e.player ? (e.player.published ? <Link className="link-underline" href={`/players/${e.player.slug}`}>{e.player.fullName}</Link> : e.player.fullName) : e.note}</span>
                     </li>
                   ))}
                 </ol>
@@ -117,7 +117,7 @@ export default async function MatchPage({ params }: { params: Promise<{ slug: st
         <section className="bg-ink py-16 text-chalk">
           <Container>
             <h2 className="display text-4xl">Match photos</h2>
-            <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
               {photos.map((p) => (
                 <div key={p.id} className="relative aspect-square overflow-hidden rounded-[var(--radius-card)]">
                   <Image src={p.url} alt={p.alt || p.caption || "Match photo"} fill sizes="25vw" className="object-cover" />

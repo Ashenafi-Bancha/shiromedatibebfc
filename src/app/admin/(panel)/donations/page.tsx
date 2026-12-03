@@ -34,7 +34,7 @@ export default async function Donations({ searchParams }: { searchParams: Promis
       />
       <Flash msg={sp.msg} />
       {totals.length > 0 && (
-        <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {totals.map((t) => <Stat key={t.campaignId ?? "general"} label={t.campaignId ? title[t.campaignId] ?? "Campaign" : "General support"} value={birr(t._sum.amount ?? 0)} />)}
         </div>
       )}

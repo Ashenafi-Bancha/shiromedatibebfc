@@ -129,6 +129,8 @@ model SiteSettings {
   telegram        String?
   x               String?
   paymentInstructions String @default("")
+  cbeAccount      String  @default("1000590207741")
+  telebirrNumber  String  @default("0941284797")
   seoTitle        String?
   seoDescription  String?
   updatedAt       DateTime @updatedAt

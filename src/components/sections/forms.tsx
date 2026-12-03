@@ -6,7 +6,7 @@ import { submitContact, submitDonation, submitInquiry } from "@/server/actions/p
 import { Checkbox, Field, FormMessage, Honeypot, Select, Submit, SuccessPanel, TextArea } from "@/components/ui/Form";
 
 const PAY_METHODS = [
-  { value: "bank", label: "Bank transfer / deposit" },
+  { value: "bank", label: "CBE (transfer or branch deposit)" },
   { value: "telebirr", label: "Telebirr" },
   { value: "cbe-birr", label: "CBE Birr" },
   { value: "cash", label: "Cash to club official (with receipt)" },

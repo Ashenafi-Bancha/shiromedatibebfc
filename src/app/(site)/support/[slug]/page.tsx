@@ -1,3 +1,4 @@
+import { PaymentAccounts } from "@/components/sections/PaymentAccounts";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -62,8 +63,10 @@ export default async function CampaignPage({ params }: { params: Promise<{ slug:
             {open ? (
               <div className="lg:sticky lg:top-28">
                 <h2 className="display text-4xl">Contribute</h2>
-                <p className="mt-3 whitespace-pre-line text-sm text-weave/70">{c.instructions || s?.paymentInstructions}</p>
-                <div className="mt-8"><DonationForm campaignId={c.id} /></div>
+                <div className="mt-6">
+                  <PaymentAccounts stacked cbe={s?.cbeAccount} telebirr={s?.telebirrNumber} note={c.instructions || s?.paymentInstructions} />
+                </div>
+                <div className="mt-10"><DonationForm campaignId={c.id} /></div>
               </div>
             ) : (
               <p className="text-weave/70">This campaign isn&apos;t taking contributions right now. Thank you to everyone who supported it.</p>

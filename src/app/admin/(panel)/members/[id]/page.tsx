@@ -140,7 +140,7 @@ export default async function MemberDetail({ params, searchParams }: { params: P
             )}
             <dl className="space-y-2 text-sm">
               {details.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[130px_1fr] gap-2">
+                <div key={k} className="grid gap-0.5 sm:grid-cols-[130px_1fr] sm:gap-2">
                   <dt className="text-chalk/50">{k}</dt>
                   <dd className="break-words">{v}</dd>
                 </div>

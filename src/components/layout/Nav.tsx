@@ -113,44 +113,57 @@ export function Nav() {
             transition={{ duration: 0.8, ease: EASE }}
           >
             <div className="tibeb-field pointer-events-none absolute inset-0 text-white/[0.035]" />
-            <div className="relative flex min-h-full flex-col justify-between px-5 pb-10 pt-28 sm:px-10">
-              <ul className="space-y-1">
-                {[{ href: "/", label: "Home" }, ...NAV].map((l, i) => (
-                  <motion.li
-                    key={l.href}
-                    initial={{ y: 40, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 0.15 + i * 0.05, duration: 0.7, ease: EASE }}
-                  >
-                    <Link href={l.href} className="display block py-1 text-[clamp(2.6rem,11vw,5rem)] text-chalk transition-colors hover:text-yellow">
+            <div className="relative mx-auto flex min-h-full max-w-xl flex-col px-5 pb-8 pt-24 sm:px-8">
+              <p className="eyebrow mb-2 text-[0.68rem] text-chalk/40">Menu</p>
+              <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+                {[{ href: "/", label: "Home" }, ...NAV].map((l, i) => {
+                  const active = l.href === "/" ? pathname === "/" : pathname === l.href || pathname.startsWith(l.href + "/");
+                  return (
+                    <motion.li
+                      key={l.href}
+                      initial={{ y: 14, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      transition={{ delay: 0.12 + i * 0.035, duration: 0.5, ease: EASE }}
+                    >
+                      <Link
+                        href={l.href}
+                        aria-current={active ? "page" : undefined}
+                        className={clsx(
+                          "flex items-center justify-between gap-3 py-3 text-base font-medium transition-colors",
+                          active ? "text-yellow" : "text-chalk/90 hover:text-yellow",
+                        )}
+                      >
+                        <span className="flex items-center gap-3">
+                          <span className={clsx("h-1.5 w-1.5 rotate-45", active ? "bg-yellow" : "bg-white/20")} aria-hidden />
+                          {l.label}
+                        </span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-40" aria-hidden>
+                          <path d="M9 6l6 6-6 6" />
+                        </svg>
+                      </Link>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+
+              <p className="eyebrow mb-2 mt-7 text-[0.68rem] text-chalk/40">More</p>
+              <ul className="grid gap-x-6 sm:grid-cols-2">
+                {[...NAV_SECONDARY, { href: "/account", label: "Member login" }].map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="block py-2 text-[0.9rem] text-chalk/65 transition-colors hover:text-chalk">
                       {l.label}
                     </Link>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
-              <div className="mt-10 grid gap-8 border-t border-white/10 pt-8 sm:grid-cols-2">
-                <ul className="grid grid-cols-2 gap-3">
-                  {NAV_SECONDARY.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href} className="text-sm uppercase tracking-[0.14em] text-chalk/70 hover:text-chalk">
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                  <li>
-                    <Link href="/account" className="text-sm uppercase tracking-[0.14em] text-chalk/70 hover:text-chalk">
-                      Member login
-                    </Link>
-                  </li>
-                </ul>
-                <div className="flex flex-wrap gap-3 sm:justify-end">
-                  <ButtonLink href="/membership" magnetic={false}>
-                    Join the community
-                  </ButtonLink>
-                  <ButtonLink href="/support" variant="outline" magnetic={false}>
-                    Support the club
-                  </ButtonLink>
-                </div>
+
+              <div className="mt-auto grid gap-3 pt-8 sm:grid-cols-2">
+                <ButtonLink href="/membership" magnetic={false} className="w-full justify-center !py-3 text-sm">
+                  Join the community
+                </ButtonLink>
+                <ButtonLink href="/support" variant="outline" magnetic={false} className="w-full justify-center !py-3 text-sm text-chalk">
+                  Support the club
+                </ButtonLink>
               </div>
             </div>
           </motion.div>
