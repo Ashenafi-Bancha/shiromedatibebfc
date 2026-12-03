@@ -5,17 +5,33 @@ import { NAV, NAV_SECONDARY } from "@/lib/site";
 import { Container } from "@/components/ui/primitives";
 import { Marquee } from "@/components/ui/motion";
 import { ButtonLink } from "@/components/ui/Button";
+import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
+import { SOCIAL_ICONS, type SocialKey } from "@/lib/social-icons";
 
 export async function Footer() {
   const s = await getSettings();
-  const socials = [
-    { label: "Facebook", href: s?.facebook },
-    { label: "Instagram", href: s?.instagram },
-    { label: "TikTok", href: s?.tiktok },
-    { label: "YouTube", href: s?.youtube },
-    { label: "Telegram", href: s?.telegram },
-    { label: "X", href: s?.x },
-  ].filter((x): x is { label: string; href: string } => !!x.href);
+  // Every network is shown; it becomes a live link once its URL is set in Admin → Settings.
+  // TODO: confirm with client — the official social media links.
+  const socials: { key: SocialKey; href?: string | null }[] = [
+    { key: "facebook", href: s?.facebook },
+    { key: "tiktok", href: s?.tiktok },
+    { key: "telegram", href: s?.telegram },
+    { key: "instagram", href: s?.instagram },
+    { key: "youtube", href: s?.youtube },
+    { key: "x", href: s?.x },
+  ];
+  const contacts = [
+    {
+      icon: MapPin,
+      label: "Location",
+      // TODO: confirm with client — full street address / training ground.
+      value: s?.address ?? "Shiromeda, Addis Ababa, Ethiopia",
+      href: null as string | null,
+    },
+    { icon: Phone, label: "Phone", value: s?.phone ?? "To be announced", href: s?.phone ? `tel:${s.phone.replace(/\s/g, "")}` : null },
+    { icon: Mail, label: "Email", value: s?.email ?? "To be announced", href: s?.email ? `mailto:${s.email}` : null },
+    { icon: MessageSquare, label: "Message", value: "Send us a message", href: "/contact" },
+  ];
 
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-ink text-chalk">
@@ -23,7 +39,7 @@ export async function Footer() {
       <div className="border-b border-white/10 py-8">
         <Marquee>
           {["Developing talent", "Building futures", "Inspiring football", "Since 2004 E.C.", "ሽሮሜዳ ጥበብ"].map((w) => (
-            <span key={w} className="display flex items-center gap-10 px-5 text-[clamp(2.5rem,7vw,6rem)] text-chalk/90">
+            <span key={w} className="display flex items-center gap-10 px-5 text-[clamp(2.1rem,5.6vw,4.75rem)] text-chalk/90">
               {w}
               <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden>
                 <path d="M14 1 27 14 14 27 1 14Z" fill="none" stroke="#FCEE2E" strokeWidth="3" />
@@ -49,7 +65,7 @@ export async function Footer() {
             </ButtonLink>
           </div>
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-10 lg:col-span-6 lg:col-start-7">
           <div>
             <p className="eyebrow mb-5 text-chalk/50">Club</p>
             <ul className="space-y-3">
@@ -74,44 +90,83 @@ export async function Footer() {
               ))}
             </ul>
           </div>
-          <div className="col-span-2 sm:col-span-1">
-            <p className="eyebrow mb-5 text-chalk/50">Contact</p>
-            <address className="space-y-3 not-italic text-chalk/80">
-              {s?.address && <p>{s.address}</p>}
-              {s?.phone && (
-                <p>
-                  <a className="link-underline" href={`tel:${s.phone.replace(/\s/g, "")}`}>
-                    {s.phone}
-                  </a>
-                </p>
-              )}
-              {s?.email && (
-                <p>
-                  <a className="link-underline" href={`mailto:${s.email}`}>
-                    {s.email}
-                  </a>
-                </p>
-              )}
-              <p>
-                <Link className="link-underline" href="/contact">
-                  Send a message
-                </Link>
-              </p>
-            </address>
-            {socials.length > 0 && (
-              <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
-                {socials.map((x) => (
-                  <li key={x.label}>
-                    <a href={x.href} target="_blank" rel="noopener noreferrer" className="link-underline text-sm uppercase tracking-[0.12em] text-chalk/70 hover:text-yellow">
-                      {x.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
         </nav>
       </Container>
+      <section aria-labelledby="footer-contact" className="border-t border-white/10">
+        <Container className="py-14">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="eyebrow text-yellow">Get in touch</p>
+              <h2 id="footer-contact" className="display mt-3 text-[length:var(--text-display-sm)]">Contact the club</h2>
+            </div>
+            <div>
+              <p className="eyebrow mb-3 text-chalk/50">Follow us</p>
+              <ul className="flex flex-wrap gap-2.5">
+                {socials.map(({ key, href }) => {
+                  const icon = SOCIAL_ICONS[key];
+                  const svg = (
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden>
+                      <path d={icon.path} />
+                    </svg>
+                  );
+                  return (
+                    <li key={key}>
+                      {href ? (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Shiromeda Tibeb FC on ${icon.title}`}
+                          className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-chalk/80 transition-colors duration-300 hover:border-yellow hover:bg-yellow hover:text-ink"
+                        >
+                          {svg}
+                        </a>
+                      ) : (
+                        <span
+                          title={`${icon.title} — coming soon`}
+                          aria-label={`${icon.title} — coming soon`}
+                          className="grid h-11 w-11 cursor-default place-items-center rounded-full border border-white/10 text-chalk/35"
+                        >
+                          {svg}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {contacts.map(({ icon: Icon, label, value, href }) => {
+              const inner = (
+                <>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/5 text-yellow transition-colors duration-300 group-hover:bg-yellow group-hover:text-ink">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="eyebrow block text-chalk/45">{label}</span>
+                    <span className={`mt-1 block break-words ${href ? "text-chalk" : "text-chalk/70"}`}>{value}</span>
+                  </span>
+                </>
+              );
+              const cls = "group flex h-full items-center gap-4 rounded-[var(--radius-card)] border border-white/10 bg-white/[0.02] p-5 transition-colors duration-300";
+              return (
+                <li key={label}>
+                  {href ? (
+                    href.startsWith("/") ? (
+                      <Link href={href} className={`${cls} hover:border-yellow/60`}>{inner}</Link>
+                    ) : (
+                      <a href={href} className={`${cls} hover:border-yellow/60`}>{inner}</a>
+                    )
+                  ) : (
+                    <div className={cls}>{inner}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </Container>
+      </section>
       <Container className="flex flex-col justify-between gap-3 border-t border-white/10 py-6 text-xs text-chalk/45 sm:flex-row">
         <p>© {new Date().getFullYear()} Shiromeda Tibeb FC. All rights reserved.</p>
         <p className="flex gap-5">

@@ -48,7 +48,7 @@ export function Community({ supporters, levels }: { supporters: number | null; l
               Fan community
             </Eyebrow>
             {supporters ? (
-              <p className="display text-[clamp(6rem,20vw,18rem)] leading-[0.8] text-yellow">
+              <p className="display text-[clamp(5rem,16vw,14rem)] leading-[0.8] text-yellow">
                 <Counter to={supporters} suffix="+" />
               </p>
             ) : null}

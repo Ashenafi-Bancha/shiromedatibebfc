@@ -37,7 +37,7 @@ export function Hero({ headline, intro, founded }: { headline: string; intro: st
             <span className="ethiopic text-sm tracking-normal text-chalk/60">ሽሮሜዳ ጥበብ</span>
           </p>
         </FadeIn>
-        <h1 className="display mt-6 text-[clamp(3.1rem,8.6vw,10rem)] text-chalk" aria-label={headline}>
+        <h1 className="display mt-6 text-[clamp(2.6rem,7vw,8rem)] text-chalk" aria-label={headline}>
           {lines.map((line, i) => (
             <SplitReveal
               key={i}
