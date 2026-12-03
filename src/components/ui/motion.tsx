@@ -123,10 +123,10 @@ export function Counter({ to, suffix = "", className, duration = 2, grouping = t
 }
 
 /** Infinite marquee (CSS animation; pauses on hover). */
-export function Marquee({ children, reverse, className }: { children: ReactNode; reverse?: boolean; className?: string }) {
+export function Marquee({ children, reverse, className, duration }: { children: ReactNode; reverse?: boolean; className?: string; duration?: number }) {
   return (
     <div className={clsx("group flex overflow-hidden", className)}>
-      <div className={clsx("flex w-max shrink-0 group-hover:[animation-play-state:paused]", reverse ? "animate-marquee-rev" : "animate-marquee")}>
+      <div className={clsx("flex w-max shrink-0 group-hover:[animation-play-state:paused]", reverse ? "animate-marquee-rev" : "animate-marquee")} style={duration ? { animationDuration: `${duration}s` } : undefined}>
         <div className="flex shrink-0 items-center">{children}</div>
         <div className="flex shrink-0 items-center" aria-hidden>
           {children}

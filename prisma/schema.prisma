@@ -722,6 +722,7 @@ model SupporterRecognition {
   logoUrl     String?
   period      String?
   contributionType String?
+  website     String?
   description String   @default("")
   message     String?
   featured    Boolean  @default(false)

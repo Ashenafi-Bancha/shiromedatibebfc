@@ -685,6 +685,7 @@ export const RESOURCES: ResourceDef[] = [
       { name: "period", label: "Support period", type: "text", max: 60 },
       { name: "contributionType", label: "Contribution type", type: "text", max: 120 },
       { name: "logoUrl", label: "Logo or photo", type: "image", wide: true },
+      { name: "website", label: "Website or channel link", type: "url" },
       { name: "description", label: "Description", type: "textarea", max: 1000, wide: true },
       { name: "message", label: "Appreciation message", type: "textarea", max: 500, wide: true },
       order,

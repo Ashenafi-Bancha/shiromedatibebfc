@@ -64,3 +64,24 @@ await crest.clone().resize(150, 150, { fit: "contain", background: "#080B09" })
   .extend({ top: 15, bottom: 15, left: 15, right: 15, background: "#080B09" })
   .png().toFile("src/app/apple-icon.png");
 console.log("crest + icons done");
+
+// Supporter logos and photos (images/supporters → public/images/supporters).
+// Logos keep transparency and are fitted inside a box; portraits are cropped square.
+const SUP_OUT = path.join(OUT, "supporters");
+mkdirSync(SUP_OUT, { recursive: true });
+const supporters = {
+  "Abel-Birhanu(youtuber).jpg": ["abel-birhanu", "photo"],
+  "athlete-in-action.png": ["athletes-in-action", "logo"],
+  "sport-the-bridge.jpg": ["sport-the-bridge", "logo"],
+  "temsalet-kitchen.png": ["temsalet-kitchen", "logo"],
+  "world-vision.png": ["world-vision", "logo"],
+  "መልዕክተኛዉ.jpg": ["melektegnaw", "photo"],
+};
+for (const [file, [name, kind]] of Object.entries(supporters)) {
+  let img = sharp(path.join(SRC, "supporters", file)).rotate();
+  img = kind === "photo"
+    ? img.resize(480, 480, { fit: "cover", position: "attention" })
+    : img.ensureAlpha().trim({ threshold: 12 }).resize({ width: 640, height: 320, fit: "inside", withoutEnlargement: true });
+  const info = await img.webp({ quality: 86, alphaQuality: 100 }).toFile(path.join(SUP_OUT, `${name}.webp`));
+  console.log("supporter", name, info.width, info.height);
+}

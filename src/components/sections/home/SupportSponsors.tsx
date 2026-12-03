@@ -78,21 +78,45 @@ export function SupportSplit({ campaigns }: { campaigns: Campaign[] }) {
 }
 
 export function SponsorWall({ sponsors, supporters }: { sponsors: Sponsor[]; supporters: Supporter[] }) {
-  const all = [...sponsors.map((s) => ({ id: s.id, name: s.name, logo: s.logoUrl })), ...supporters.map((s) => ({ id: s.id, name: s.name, logo: s.logoUrl }))];
+  const all = [
+    ...sponsors.map((s) => ({ id: s.id, name: s.name, logo: s.logoUrl, round: false })),
+    ...supporters.map((s) => ({ id: s.id, name: s.name, logo: s.logoUrl, round: s.type === "individual" })),
+  ];
   return (
-    <section aria-label="Sponsors and supporters" className="surface-light border-t border-weave/10 py-16">
-      <Container className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <p className="eyebrow">Partners & supporters, past and present</p>
-        <Link href="/supporters" className="link-underline eyebrow">
-          With thanks →
-        </Link>
+    <section aria-labelledby="thanks-title" className="surface-light border-t border-weave/10 py-20 sm:py-24">
+      <Container className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <p className="eyebrow">Partners & supporters, past and present</p>
+          <h2 id="thanks-title" className="display mt-3 text-[length:var(--text-display-sm)]">
+            Thank you to everyone who stood with us <span lang="am" className="ethiopic text-sky-deep">· እናመሰግናለን</span>
+          </h2>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-5 lg:justify-end">
+          <Link href="/supporters" className="link-underline eyebrow">
+            Meet our supporters →
+          </Link>
+          <ButtonLink href="/support" variant="dark" arrow>
+            Support like them
+          </ButtonLink>
+        </div>
       </Container>
       {all.length ? (
-        <Marquee>
-          {all.map((s) => (
-            <span key={s.id} className="flex h-20 items-center px-10">
-              {s.logo ? <Image src={s.logo} alt={s.name} width={140} height={60} className="h-12 w-auto object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" /> : <span className="display text-3xl text-weave/60">{s.name}</span>}
-            </span>
+        <Marquee reverse duration={60}>
+          {[...all, ...all].map((s, i) => (
+            <figure key={`${s.id}-${i}`} aria-hidden={i >= all.length || undefined} className="flex w-52 shrink-0 flex-col items-center gap-3 px-6">
+              <span className="grid h-20 place-items-center">
+                {s.logo ? (
+                  <Image
+                    src={s.logo}
+                    alt={s.name}
+                    width={s.round ? 80 : 180}
+                    height={s.round ? 80 : 80}
+                    className={s.round ? "h-20 w-20 rounded-full object-cover ring-2 ring-sky/30" : "max-h-16 w-auto max-w-[170px] object-contain"}
+                  />
+                ) : null}
+              </span>
+              <figcaption className={`text-center text-sm font-semibold text-weave/80 ${/[ሀ-፿]/.test(s.name) ? "ethiopic" : ""}`}>{s.name}</figcaption>
+            </figure>
           ))}
         </Marquee>
       ) : (

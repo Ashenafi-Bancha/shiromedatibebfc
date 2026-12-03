@@ -220,6 +220,62 @@ async function main() {
     await db.newsCategory.upsert({ where: { slug }, update: {}, create: { slug, name } });
   }
 
+  // ── Supporters the club thanks publicly (supplied by the club; descriptions from public sources) ──
+  const supporters = [
+    {
+      name: "Abel Birhanu",
+      type: "individual",
+      logoUrl: "/images/supporters/abel-birhanu.webp",
+      website: "https://www.youtube.com/@abelbirhanu1",
+      description:
+        "Abel Birhanu (የወይኗ ልጅ) is one of Ethiopia's best-known YouTubers, followed by well over a million people, and the author of የዩትዩብ ሚስጥሮች, a guide for young creators. Thank you for standing with Shiromeda Tibeb FC.",
+    },
+    {
+      name: "World Vision",
+      type: "organization",
+      logoUrl: "/images/supporters/world-vision.webp",
+      website: "https://www.wvi.org/ethiopia",
+      description:
+        "A child-focused humanitarian organisation that has served Ethiopia since 1971, working with communities on nutrition, clean water, education and child protection. Thank you for investing in the children of our community.",
+    },
+    {
+      name: "Athletes in Action",
+      type: "organization",
+      logoUrl: "/images/supporters/athletes-in-action.webp",
+      website: "https://athletesinaction.org",
+      description:
+        "A Cru ministry that uses sport to build character, life skills and faith in athletes, with a growing sports-chaplaincy network in Ethiopia. Thank you for helping us shape players of good character.",
+    },
+    {
+      name: "Sport – The Bridge",
+      type: "organization",
+      logoUrl: "/images/supporters/sport-the-bridge.webp",
+      website: null,
+      description:
+        "An Ethiopian NGO, founded in 2004 and supported by the FIFA Foundation, that uses football to help street children return to their families and to school. Thank you for sharing our belief in what football can do for young lives.",
+    },
+    {
+      name: "Temsalet Kitchen",
+      type: "business",
+      logoUrl: "/images/supporters/temsalet-kitchen.webp",
+      website: "https://temsaletkitchen.com",
+      description:
+        "A social-enterprise restaurant in Sarbet, Addis Ababa, that trains and employs women in need. Its name, ተምሳሌት, means \"exemplary\" in Amharic. Thank you for supporting the club.",
+    },
+    {
+      name: "መልዕክተኛው",
+      type: "individual",
+      logoUrl: "/images/supporters/melektegnaw.webp",
+      website: null,
+      // TODO: confirm with client — a short description and a channel / social link.
+      description: "A friend of the club who stood with Shiromeda Tibeb FC. Thank you for your support.",
+    },
+  ];
+  for (const [i, sp] of supporters.entries()) {
+    const existing = await db.supporterRecognition.findFirst({ where: { name: sp.name } });
+    if (!existing) await db.supporterRecognition.create({ data: { ...sp, order: i, featured: true, visible: true } });
+  }
+
   // ── First super admin ──
   const email = process.env.SEED_ADMIN_EMAIL;
   const password = process.env.SEED_ADMIN_PASSWORD;
