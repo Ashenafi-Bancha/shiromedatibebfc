@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+/* ───────── Design tokens (sampled from the club crest) ───────── */
+@theme {
+  --color-yellow: #fcee2e;
+  --color-yellow-deep: #e6d51a;
+  --color-sky: #1cb6de;
+  --color-sky-deep: #0f8fb3;
+  --color-green: #86c23a;
+  --color-green-deep: #5f9424;
+  --color-ink: #080b09;
+  --color-ink-2: #0f1512;
+  --color-ink-3: #18201b;
+  --color-ink-4: #26302a;
+  --color-chalk: #f4f2ea;
+  --color-chalk-2: #e9e6da;
+  --color-chalk-3: #d6d2c2;
+  --color-weave: #121a15;
+  --color-mute: #8b958e;
+  --color-danger: #ff5a4e;
+
+  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-ethiopic: var(--font-ethiopic), "Nyala", serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-card: 0.375rem;
+
+  --text-display-xl: clamp(3.4rem, 11vw, 13rem);
+  --text-display-lg: clamp(2.8rem, 7.5vw, 8.5rem);
+  --text-display-md: clamp(2.2rem, 5vw, 5.25rem);
+  --text-display-sm: clamp(1.75rem, 3vw, 3rem);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee-rev: marquee 44s linear infinite reverse;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+:root {
+  --bg: var(--color-ink);
+  --fg: var(--color-chalk);
+  --line: rgb(244 242 234 / 0.12);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 200ms;
+  --dur-ui: 600ms;
+  --dur-reveal: 1100ms;
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-chalk);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-ink);
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Surfaces */
+.surface-light {
+  --line: rgb(18 26 21 / 0.14);
+  background: var(--color-chalk);
+  color: var(--color-weave);
+  color-scheme: light;
+}
+.surface-light :focus-visible {
+  outline-color: var(--color-sky-deep);
+}
+
+/* Display type */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  line-height: 0.86;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ethiopic {
+  font-family: var(--font-ethiopic);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Film grain */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  z-index: 1;
+}
+
+/* Tibeb woven border used as a divider */
+.tibeb-border {
+  height: 14px;
+  background-image:
+    linear-gradient(45deg, transparent 37%, var(--color-sky) 37% 45%, transparent 45% 55%, var(--color-green) 55% 63%, transparent 63%),
+    linear-gradient(-45deg, transparent 37%, var(--color-sky) 37% 45%, transparent 45% 55%, var(--color-green) 55% 63%, transparent 63%);
+  background-size: 14px 14px;
+  opacity: 0.9;
+}
+.tibeb-field {
+  background-color: transparent;
+  background-image:
+    linear-gradient(45deg, transparent 44%, currentColor 44% 50%, transparent 50%),
+    linear-gradient(-45deg, transparent 44%, currentColor 44% 50%, transparent 50%);
+  background-size: 34px 34px;
+}
+
+/* Animated underline */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  transition: background-size var(--dur-ui) var(--ease);
+}
+.link-underline:hover,
+.link-underline:focus-visible {
+  background-size: 100% 1px;
+  background-position: 0 100%;
+}
+
+/* Form fields */
+.field {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 0.25rem;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  transition:
+    border-color var(--dur-micro) var(--ease),
+    box-shadow var(--dur-ui) var(--ease),
+    background var(--dur-ui) var(--ease);
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-sky);
+  box-shadow: 0 0 0 4px rgb(28 182 222 / 0.18);
+}
+.field[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+select.field {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 55%,
+    calc(100% - 15px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2.5rem;
+}
+select.field option {
+  color: #111;
+}
+
+/* Reveal helpers (GSAP animates these; without JS they stay visible) */
+.js .reveal-line > span {
+  display: inline-block;
+}
+
+/* Hide native cursor only when the custom cursor is active */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button {
+  cursor: none;
+}
+
+/* Hero photo: slow push-in after load (disabled by the reduced-motion rule below) */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+.hero-photo {
+  animation: hero-zoom 9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}

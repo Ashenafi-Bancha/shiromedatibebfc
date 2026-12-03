@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: shiromeda
+      POSTGRES_PASSWORD: shiromeda_dev_only
+      POSTGRES_DB: shiromeda
+    ports:
+      - "5446:5432"
+    volumes:
+      - shiromeda_pg:/var/lib/postgresql/data
+volumes:
+  shiromeda_pg:

@@ -1,0 +1,130 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { getSettings, getTimeline } from "@/server/queries";
+import { Container, Eyebrow, PageHero } from "@/components/ui/primitives";
+import { FadeIn, RevealImage, SplitReveal } from "@/components/ui/motion";
+import { ButtonLink } from "@/components/ui/Button";
+
+export const metadata: Metadata = {
+  title: "The Club",
+  description: "History, mission, vision and values of Shiromeda Tibeb FC, founded in 2004 E.C. in Shiromeda, Addis Ababa.",
+  alternates: { canonical: "/about" },
+};
+export const revalidate = 300;
+
+export default async function AboutPage() {
+  const [s, timeline] = await Promise.all([getSettings(), getTimeline()]);
+  return (
+    <>
+      <PageHero eyebrow={`Founded ${s?.foundedLabel ?? "2004 E.C."}`} title="Woven in Shiromeda" ethiopic={s?.clubNameAmharic ?? undefined} lead={s?.introText} />
+
+      <section className="surface-light py-24 sm:py-32">
+        <Container className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <RevealImage src="/images/squad-lineup.webp" alt="A Shiromeda Tibeb youth squad lined up before a match" sizes="(min-width:1024px) 40vw, 90vw" className="aspect-[4/5] rounded-[var(--radius-card)]" parallax={6} />
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <Eyebrow index="01" className="mb-6">Our history</Eyebrow>
+            <SplitReveal text="A neighbourhood club with a long thread" className="display text-[length:var(--text-display-md)]" />
+            <FadeIn className="mt-8 whitespace-pre-line text-lg leading-relaxed text-weave/75">{s?.history}</FadeIn>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-ink py-24 text-chalk sm:py-32">
+        <Container className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/10 md:grid-cols-2">
+          {[
+            { k: "Mission", v: s?.mission, c: "text-yellow" },
+            { k: "Vision", v: s?.vision, c: "text-sky" },
+          ].map((b) => (
+            <FadeIn key={b.k} className="bg-ink p-8 sm:p-12">
+              <p className={`eyebrow ${b.c}`}>{b.k}</p>
+              <p className="display mt-5 text-3xl leading-[1.05] sm:text-4xl">{b.v}</p>
+            </FadeIn>
+          ))}
+        </Container>
+        {s?.coreValues?.length ? (
+          <Container className="mt-20">
+            <Eyebrow index="02" className="mb-8 text-chalk/70">Core values</Eyebrow>
+            <ul className="flex flex-wrap gap-x-10 gap-y-2">
+              {s.coreValues.map((v, i) => (
+                <FadeIn as="li" key={v} delay={i * 0.06} className="display text-[clamp(2.5rem,7vw,6rem)] text-chalk/90 [&:nth-child(3n+2)]:text-yellow [&:nth-child(3n)]:text-sky">
+                  {v}
+                </FadeIn>
+              ))}
+            </ul>
+          </Container>
+        ) : null}
+      </section>
+
+      <section className="surface-light py-24 sm:py-32">
+        <Container className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <Eyebrow index="03" className="mb-6">Football philosophy</Eyebrow>
+            <SplitReveal text="Players first. Results follow." className="display text-[length:var(--text-display-md)]" />
+            <FadeIn className="mt-8 text-lg leading-relaxed text-weave/75">{s?.philosophy}</FadeIn>
+            {s?.objectives?.length ? (
+              <>
+                <h3 className="eyebrow mb-4 mt-14">Club objectives</h3>
+                <ol className="divide-y divide-weave/10 border-y border-weave/10">
+                  {s.objectives.map((o, i) => (
+                    <li key={o} className="grid grid-cols-[48px_1fr] py-4">
+                      <span className="font-mono text-sm text-sky-deep">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="text-lg">{o}</span>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            ) : null}
+          </div>
+          <div className="space-y-10 lg:col-span-5 lg:col-start-8">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)]">
+              <Image src="/images/coach-2.webp" alt="A Shiromeda Tibeb coach at training" fill sizes="(min-width:1024px) 35vw, 90vw" className="object-cover" />
+            </div>
+            <div>
+              <h3 className="eyebrow mb-3">Community impact</h3>
+              <p className="text-lg text-weave/75">{s?.communityImpact}</p>
+            </div>
+            <div>
+              <h3 className="eyebrow mb-3">Future ambitions</h3>
+              <p className="text-lg text-weave/75">{s?.ambitions}</p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-ink-2 py-24 text-chalk sm:py-32" aria-labelledby="timeline-title">
+        <Container>
+          <Eyebrow index="04" className="mb-6 text-chalk/70">Timeline</Eyebrow>
+          <SplitReveal text="Milestones" className="display text-[length:var(--text-display-md)]" />
+          {timeline.length ? (
+            <ol className="relative mt-16 border-l border-white/15 pl-8 sm:pl-14">
+              {timeline.map((t, i) => (
+                <FadeIn as="li" key={t.id} delay={i * 0.04} className="relative pb-16 last:pb-0">
+                  <span className="absolute -left-[calc(2rem+7px)] top-2 h-3.5 w-3.5 rotate-45 bg-yellow sm:-left-[calc(3.5rem+7px)]" aria-hidden />
+                  <p className="eyebrow text-sky">{t.dateLabel} · {t.milestoneType}</p>
+                  <h3 className="display mt-2 text-4xl">{t.title}</h3>
+                  <p className="mt-3 max-w-2xl text-chalk/70">{t.description}</p>
+                  {t.achievements && <p className="mt-3 text-sm text-yellow/80">{t.achievements}</p>}
+                  {t.imageUrl && (
+                    <div className="relative mt-6 aspect-[16/9] max-w-2xl overflow-hidden rounded-[var(--radius-card)]">
+                      <Image src={t.imageUrl} alt={t.title} fill sizes="(min-width:1024px) 45vw, 90vw" className="object-cover" />
+                    </div>
+                  )}
+                </FadeIn>
+              ))}
+            </ol>
+          ) : (
+            <FadeIn className="mt-12 max-w-2xl text-chalk/65">
+              The club is compiling its official timeline from its own records. Milestones appear here once the club has confirmed them. We won&apos;t publish history that hasn&apos;t been verified.
+            </FadeIn>
+          )}
+          <div className="mt-16 flex flex-wrap gap-3">
+            <ButtonLink href="/teams" arrow>Our teams</ButtonLink>
+            <ButtonLink href="/staff" variant="outline" className="text-chalk">Coaches & staff</ButtonLink>
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,66 @@
+// Converts the club's source photos in /images to optimised WebP in /public/images
+// and builds a transparent crest + favicon set from the logo.
+import sharp from "sharp";
+import { mkdirSync } from "node:fs";
+import path from "node:path";
+
+const SRC = path.resolve("images");
+const OUT = path.resolve("public/images");
+mkdirSync(OUT, { recursive: true });
+
+const map = {
+  "academy-players.png": "academy-trio",
+  "photo_2026-12-02_21-41-59.jpg": "main-team-official",
+  "photo_2026-12-02_21-41-54.jpg": "main-team-walkout",
+  "photo_2026-12-02_21-40-00.jpg": "match-action",
+  "photo_2026-12-02_21-39-20.jpg": "squad-lineup",
+  "photo_2026-12-02_21-39-52.jpg": "coin-toss",
+  "photo_2026-12-02_21-40-06.jpg": "officials-captains",
+  "photo_2026-12-02_21-40-21.jpg": "medal-day",
+  "photo_2026-12-02_21-40-30.jpg": "recognition",
+  "photo_2026-12-02_21-41-38.jpg": "alumni-gullele",
+  "photo_2026-11-30_15-36-10.jpg": "alumni-visit",
+  "photo_2026-12-02_21-40-42.jpg": "youth-ball-1",
+  "photo_2026-12-02_21-40-49.jpg": "youth-ball-2",
+  "photo_2026-12-02_21-40-54.jpg": "youth-ball-3",
+  "photo_2026-12-02_21-41-00.jpg": "u7-flex",
+  "photo_2026-12-02_21-41-05.jpg": "coach-1",
+  "photo_2026-12-02_21-41-12.jpg": "coach-2",
+  "photo_2026-12-02_21-41-28.jpg": "youth-group",
+};
+
+for (const [file, name] of Object.entries(map)) {
+  const info = await sharp(path.join(SRC, file))
+    .rotate()
+    .resize({ width: 2000, height: 2000, fit: "inside", withoutEnlargement: true })
+    .webp({ quality: 80 })
+    .toFile(path.join(OUT, `${name}.webp`));
+  console.log(name, info.width, info.height);
+}
+
+// Crest: knock out the white background outside the shield (flood fill from corners).
+const logo = sharp(path.join(SRC, "logo.jpg")).ensureAlpha();
+const { data, info } = await logo.raw().toBuffer({ resolveWithObject: true });
+const { width: w, height: h } = info;
+const seen = new Uint8Array(w * h);
+const stack = [0, w - 1, (h - 1) * w, h * w - 1];
+const isWhite = (i) => data[i * 4] > 232 && data[i * 4 + 1] > 232 && data[i * 4 + 2] > 232;
+while (stack.length) {
+  const p = stack.pop();
+  if (seen[p] || !isWhite(p)) continue;
+  seen[p] = 1;
+  data[p * 4 + 3] = 0;
+  const x = p % w, y = (p / w) | 0;
+  if (x > 0) stack.push(p - 1);
+  if (x < w - 1) stack.push(p + 1);
+  if (y > 0) stack.push(p - w);
+  if (y < h - 1) stack.push(p + w);
+}
+const crest = sharp(data, { raw: { width: w, height: h, channels: 4 } }).trim();
+await crest.clone().png().toFile(path.join(OUT, "crest.png"));
+await crest.clone().resize(320).webp({ quality: 90 }).toFile(path.join(OUT, "crest.webp"));
+await crest.clone().resize(512, 512, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toFile("src/app/icon.png");
+await crest.clone().resize(150, 150, { fit: "contain", background: "#080B09" })
+  .extend({ top: 15, bottom: 15, left: 15, right: 15, background: "#080B09" })
+  .png().toFile("src/app/apple-icon.png");
+console.log("crest + icons done");
