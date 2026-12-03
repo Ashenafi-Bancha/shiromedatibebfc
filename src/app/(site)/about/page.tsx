@@ -4,6 +4,8 @@ import { getSettings, getTimeline } from "@/server/queries";
 import { Container, Eyebrow, PageHero } from "@/components/ui/primitives";
 import { FadeIn, RevealImage, SplitReveal } from "@/components/ui/motion";
 import { ButtonLink } from "@/components/ui/Button";
+import { Motto } from "@/components/sections/Motto";
+import { MOTTO_AM, MOTTO_EN } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "The Club",
@@ -17,6 +19,7 @@ export default async function AboutPage() {
   return (
     <>
       <PageHero eyebrow={`Founded ${s?.foundedLabel ?? "2004 E.C."}`} title="Woven in Shiromeda" ethiopic={s?.clubNameAmharic ?? undefined} lead={s?.introText} />
+      <Motto amharic={s ? s.mottoAmharic : MOTTO_AM} english={s ? s.motto : MOTTO_EN} />
 
       <section className="surface-light py-24 sm:py-32">
         <Container className="grid gap-14 lg:grid-cols-12">

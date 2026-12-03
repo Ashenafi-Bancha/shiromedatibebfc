@@ -17,6 +17,7 @@ import {
 } from "@/server/queries";
 import { Hero } from "@/components/sections/home/Hero";
 import { Intro } from "@/components/sections/home/Intro";
+import { Motto } from "@/components/sections/Motto";
 import { Pathway } from "@/components/sections/home/Pathway";
 import { MainTeam } from "@/components/sections/home/MainTeam";
 import { Players } from "@/components/sections/home/Players";
@@ -27,7 +28,7 @@ import { SponsorWall, SupportSplit } from "@/components/sections/home/SupportSpo
 import { Highlights } from "@/components/sections/home/Highlights";
 import { ContactCta } from "@/components/sections/home/ContactCta";
 import { CLUB_PHOTOS } from "@/lib/club-photos";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, MOTTO_AM, MOTTO_EN } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -60,7 +61,12 @@ export default async function HomePage() {
 
   const blocks: Record<string, ReactNode> = {
     hero: <Hero headline={settings?.heroHeadline ?? "Developing Talent. Building Futures. Inspiring Football."} intro={settings?.heroIntro ?? ""} founded={founded} />,
-    intro: <Intro text={settings?.introText ?? ""} supporters={supportersCount} teamCount={teams.length || 6} founded={founded} />,
+    intro: (
+      <>
+        <Intro text={settings?.introText ?? ""} supporters={supportersCount} teamCount={teams.length || 6} founded={founded} />
+        <Motto amharic={settings ? settings.mottoAmharic : MOTTO_AM} english={settings ? settings.motto : MOTTO_EN} />
+      </>
+    ),
     pathway: teams.length ? <Pathway teams={teams} /> : null,
     mainTeam: <MainTeam intro={mainTeam?.intro ?? ""} competition={mainTeam?.competition ?? "Addis Ababa League"} next={nextMain ? { opponent: nextMain.opponent, kickoff: nextMain.kickoff, venue: nextMain.venue, slug: nextMain.slug } : null} />,
     players: <Players players={players} />,

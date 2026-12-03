@@ -201,6 +201,8 @@ const settingsSchema = z.object({
   clubName: z.string().trim().min(2).max(80),
   clubNameAmharic: z.string().trim().max(120).transform((v) => v || null),
   foundedLabel: z.string().trim().min(2).max(30),
+  mottoAmharic: z.string().trim().max(300),
+  motto: z.string().trim().max(300),
   heroHeadline: z.string().trim().min(5).max(140),
   heroIntro: z.string().trim().max(400),
   introText: z.string().trim().max(1500),

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getSettings } from "@/server/queries";
-import { NAV, NAV_SECONDARY } from "@/lib/site";
+import { MOTTO_AM, MOTTO_EN, NAV, NAV_SECONDARY } from "@/lib/site";
 import { Container } from "@/components/ui/primitives";
 import { Marquee } from "@/components/ui/motion";
 import { ButtonLink } from "@/components/ui/Button";
@@ -58,6 +58,12 @@ export async function Footer() {
             </div>
           </div>
           <p className="mt-6 max-w-md text-chalk/60">Founded {s?.foundedLabel ?? "2004 E.C."}. A club and academy for Shiromeda and for Addis Ababa, from U7 to the Main Team.</p>
+          {(s ? s.mottoAmharic : MOTTO_AM) && (
+            <blockquote className="mt-6 max-w-md border-l-2 border-yellow pl-4">
+              <p lang="am" className="ethiopic text-base leading-relaxed text-chalk/85">{s ? s.mottoAmharic : MOTTO_AM}</p>
+              {(s ? s.motto : MOTTO_EN) && <p className="mt-2 text-sm italic text-chalk/55">{s ? s.motto : MOTTO_EN}</p>}
+            </blockquote>
+          )}
           <div className="mt-8 flex flex-wrap gap-3">
             <ButtonLink href="/membership">Become a member</ButtonLink>
             <ButtonLink href="/sponsorship" variant="outline">

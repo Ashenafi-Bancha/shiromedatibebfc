@@ -22,6 +22,8 @@ export function SettingsForm({ v }: { v: Record<string, string> }) {
           <Field name="supporterCount" label="Supporter count" type="number" min={0} defaultValue={s.supporterCount} state={state} />
           <Checkbox name="supporterCountConfirmed" label="Figure confirmed by the club (clears the dashboard reminder). Leave the count empty to hide it on the site." defaultChecked={s.supporterCountConfirmed === "true" || s.supporterCountConfirmed === "on"} />
         </div>
+        <TextArea name="mottoAmharic" label="Motto (Amharic)" defaultValue={s.mottoAmharic} state={state} rows={2} className="md:col-span-2" />
+        <TextArea name="motto" label="Motto (English)" defaultValue={s.motto} state={state} rows={2} className="md:col-span-2" />
       </fieldset>
       <fieldset className={section}>
         <legend className="sr-only">Homepage & about</legend>

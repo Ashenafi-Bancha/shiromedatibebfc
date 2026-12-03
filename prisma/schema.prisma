@@ -104,6 +104,8 @@ model SiteSettings {
   clubName        String   @default("Shiromeda Tibeb FC")
   clubNameAmharic String?  @default("ሽሮሜዳ ጥበብ እግር ኳስ ክለብ")
   foundedLabel    String   @default("2004 E.C.")
+  mottoAmharic    String   @default("")
+  motto           String   @default("")
   heroHeadline    String   @default("Developing Talent. Building Futures. Inspiring Football.")
   heroIntro       String   @default("")
   introText       String   @default("")

@@ -23,6 +23,8 @@ async function main() {
         "To develop young footballers with skill, discipline and character, and to give every child in our community a real pathway in the game.",
       vision:
         "To be one of Addis Ababa's most respected football clubs and academies: a place known for producing players for the Ethiopian Premier League and national teams, and for the community that stands behind them.",
+      mottoAmharic: "በጥሩ ባህሪ የታነጸ፣ ፈጣሪውን የሚፈራ፣ ቤተሰቡን የሚያከብር ጥበበኛ ኢትዮጵያዊ ትውልድ እናፈራለን።",
+      motto: "We raise a wise Ethiopian generation, shaped by good character, reverent before its Creator and devoted to its family.",
       coreValues: ["Discipline", "Development", "Community", "Ambition", "Excellence", "Respect"],
       philosophy:
         "Players first, results second. We teach the game through the ball, build habits before tactics, and move players up the pathway when they are ready, not when it is convenient.",
@@ -124,8 +126,7 @@ async function main() {
   // ── Venues ──
   const venues = [
     { slug: "abebe-bikila-stadium", name: "Abebe Bikila Stadium", location: "Addis Ababa" },
-    { slug: "aau", name: "AAU — Addis Ababa University", location: "Addis Ababa" },
-    { slug: "fbe-campus-stadium", name: "FBE Campus Stadium", location: "Addis Ababa" },
+    { slug: "aau-fbe-campus-stadium", name: "AAU FBE Campus Stadium", location: "Addis Ababa University, FBE Campus, Addis Ababa" },
     { slug: "jano-meda-stadium", name: "Jano Meda Stadium", location: "Addis Ababa" },
   ];
   for (const v of venues) {

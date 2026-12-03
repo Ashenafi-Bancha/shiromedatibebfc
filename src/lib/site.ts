@@ -45,3 +45,7 @@ export const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
+
+/** Club motto (editable in Admin → Settings; these are the fallbacks). */
+export const MOTTO_AM = "በጥሩ ባህሪ የታነጸ፣ ፈጣሪውን የሚፈራ፣ ቤተሰቡን የሚያከብር ጥበበኛ ኢትዮጵያዊ ትውልድ እናፈራለን።";
+export const MOTTO_EN = "We raise a wise Ethiopian generation, shaped by good character, reverent before its Creator and devoted to its family.";
