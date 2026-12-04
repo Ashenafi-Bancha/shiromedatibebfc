@@ -40,7 +40,7 @@ export async function Motto({ amharic, english, tone = "dark" }: { amharic: stri
         <figure className="mx-auto mt-10 max-w-5xl">
           {amharic && (
             <FadeIn delay={0.1}>
-              <blockquote lang="am" className="ethiopic text-[clamp(1.6rem,3.6vw,3.25rem)] font-bold leading-[1.45]">
+              <blockquote lang="am" className="ethiopic text-[clamp(1.3rem,3.6vw,3.25rem)] font-bold leading-[1.45]">
                 {highlight(amharic, /(ጥበበኛ)/)}
               </blockquote>
             </FadeIn>

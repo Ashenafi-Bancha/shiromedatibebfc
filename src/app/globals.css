@@ -27,10 +27,10 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --radius-card: 0.375rem;
 
-  --text-display-xl: clamp(2.8rem, 9vw, 10.5rem);
-  --text-display-lg: clamp(2.3rem, 6vw, 6.75rem);
-  --text-display-md: clamp(1.9rem, 4.1vw, 4.25rem);
-  --text-display-sm: clamp(1.5rem, 2.5vw, 2.5rem);
+  --text-display-xl: clamp(2.15rem, 9vw, 10.5rem);
+  --text-display-lg: clamp(1.85rem, 6vw, 6.75rem);
+  --text-display-md: clamp(1.55rem, 4.1vw, 4.25rem);
+  --text-display-sm: clamp(1.3rem, 2.5vw, 2.5rem);
 
   --animate-marquee: marquee 38s linear infinite;
   --animate-marquee-rev: marquee 44s linear infinite reverse;
@@ -124,17 +124,33 @@ body {
 
 /* Amharic: Ethiopic script needs more line height, no tracking, and a little less size than the condensed Latin display face. */
 :root:lang(am) {
-  --text-display-xl: clamp(2.3rem, 7.2vw, 8.25rem);
-  --text-display-lg: clamp(1.95rem, 4.9vw, 5.5rem);
-  --text-display-md: clamp(1.65rem, 3.4vw, 3.5rem);
-  --text-display-sm: clamp(1.35rem, 2.2vw, 2.15rem);
+  --text-display-xl: clamp(1.8rem, 7.2vw, 8.25rem);
+  --text-display-lg: clamp(1.55rem, 4.9vw, 5.5rem);
+  --text-display-md: clamp(1.35rem, 3.4vw, 3.5rem);
+  --text-display-sm: clamp(1.2rem, 2.2vw, 2.15rem);
 }
+/* Phones: a calmer type scale. Tailwind sizes read these variables, so every heading shrinks together. */
+@media (max-width: 639px) {
+  :root {
+    --text-lg: 1.0625rem;
+    --text-xl: 1.125rem;
+    --text-2xl: 1.3rem;
+    --text-3xl: 1.55rem;
+    --text-4xl: 1.8rem;
+    --text-5xl: 2.15rem;
+    --text-6xl: 2.5rem;
+    --text-7xl: 2.85rem;
+    --text-8xl: 3.25rem;
+    --text-9xl: 3.75rem;
+  }
+}
+
 /* Sections forced to English (the admin) keep the Latin sizes. */
 :root:lang(am) [lang="en"] {
-  --text-display-xl: clamp(2.8rem, 9vw, 10.5rem);
-  --text-display-lg: clamp(2.3rem, 6vw, 6.75rem);
-  --text-display-md: clamp(1.9rem, 4.1vw, 4.25rem);
-  --text-display-sm: clamp(1.5rem, 2.5vw, 2.5rem);
+  --text-display-xl: clamp(2.15rem, 9vw, 10.5rem);
+  --text-display-lg: clamp(1.85rem, 6vw, 6.75rem);
+  --text-display-md: clamp(1.55rem, 4.1vw, 4.25rem);
+  --text-display-sm: clamp(1.3rem, 2.5vw, 2.5rem);
 }
 :lang(am) .display {
   font-weight: 700;

@@ -15,7 +15,7 @@ export async function Intro({ text, supporters, teamCount, founded }: { text: st
             <Eyebrow index="01">{t("The club")}</Eyebrow>
           </FadeIn>
           <div className="mt-10 flex items-end gap-5">
-            <p className="display text-[clamp(5rem,14vw,12rem)] leading-[0.8] text-weave" aria-label={t("Founded {year}", { year: t(founded) })}>
+            <p className="display text-[2.9rem] sm:text-[clamp(3.25rem,14vw,12rem)] leading-[0.8] text-weave" aria-label={t("Founded {year}", { year: t(founded) })}>
               {year ? <Counter to={Number(year)} duration={1.6} grouping={false} /> : founded}
             </p>
             <p className="display mb-3 text-3xl text-sky-deep">{t("E.C.")}</p>

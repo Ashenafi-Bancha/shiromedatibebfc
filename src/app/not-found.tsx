@@ -11,7 +11,7 @@ export default async function NotFound() {
       <div className="tibeb-field pointer-events-none absolute inset-0 opacity-[0.06]" aria-hidden />
       <div className="relative">
         <Image src="/images/crest.webp" alt={t("Shiromeda Tibeb FC")} width={72} height={72} className="mx-auto" />
-        <p className="display mt-8 text-[clamp(6rem,22vw,16rem)] leading-[0.8] text-yellow">404</p>
+        <p className="display mt-8 text-[clamp(4.5rem,22vw,16rem)] leading-[0.8] text-yellow">404</p>
         <h1 className="display mt-4 text-3xl sm:text-4xl">{t("Off target.")}</h1>
         <p className="mx-auto mt-3 max-w-md text-chalk/65">{t("This page doesn't exist or has moved. Head back to the pitch.")}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">

@@ -41,7 +41,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ slug: s
                 <div className="tibeb-field absolute inset-0 text-sky/20" />
               )}
             </div>
-            {p.jerseyNumber !== null && <span className="display absolute -right-4 -top-8 text-[9rem] text-yellow [text-shadow:0_10px_60px_rgba(0,0,0,.6)]">{p.jerseyNumber}</span>}
+            {p.jerseyNumber !== null && <span className="display absolute -right-4 -top-8 text-[5.5rem] sm:text-[9rem] text-yellow [text-shadow:0_10px_60px_rgba(0,0,0,.6)]">{p.jerseyNumber}</span>}
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <Eyebrow className="mb-6 text-chalk/70">{[p.position && t(POSITION_LABEL[p.position]), p.team?.name && t(p.team.name)].filter(Boolean).join(" · ")}</Eyebrow>

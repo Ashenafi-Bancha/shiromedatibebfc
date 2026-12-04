@@ -56,9 +56,9 @@ export default async function MatchPage({ params }: { params: Promise<{ slug: st
           <Eyebrow className="mb-6 justify-center text-chalk/70">{t(m.competition?.name ?? "Fixture")} · {t(m.team.name)}</Eyebrow>
           <div className="grid items-center gap-6 sm:grid-cols-[1fr_auto_1fr]">
             <h1 className="sr-only">{homeT} {t("v")} {awayT}</h1>
-            <p className="display text-[clamp(1.9rem,4.8vw,4.5rem)] sm:text-right">{homeT}</p>
-            <p className="display rounded-[var(--radius-card)] bg-yellow px-6 py-2 text-[clamp(2.5rem,6.5vw,5.75rem)] text-ink tabular-nums">{scored ? `${hs}–${as}` : t("v")}</p>
-            <p className="display text-[clamp(1.9rem,4.8vw,4.5rem)] sm:text-left">{awayT}</p>
+            <p className="display text-[clamp(1.5rem,4.8vw,4.5rem)] sm:text-right">{homeT}</p>
+            <p className="display rounded-[var(--radius-card)] bg-yellow px-6 py-2 text-[clamp(1.9rem,6.5vw,5.75rem)] text-ink tabular-nums">{scored ? `${hs}–${as}` : t("v")}</p>
+            <p className="display text-[clamp(1.5rem,4.8vw,4.5rem)] sm:text-left">{awayT}</p>
           </div>
           <p className="mt-8 font-mono text-sm uppercase tracking-[0.12em] text-chalk/70">
             {formatDate(m.kickoff, { weekday: "long", day: "numeric", month: "long", year: "numeric" }, lang)} · {formatTime(m.kickoff)} {t("EAT")}

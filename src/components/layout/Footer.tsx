@@ -40,7 +40,7 @@ export async function Footer() {
       <div className="border-b border-white/10 py-8">
         <Marquee>
           {[t("Developing talent"), t("Building futures"), t("Inspiring football"), t("Since 2004 E.C."), lang === "am" ? "Shiromeda Tibeb FC" : "ሽሮሜዳ ጥበብ"].map((w) => (
-            <span key={w} className="display flex items-center gap-10 px-5 text-[clamp(2.1rem,5.6vw,4.75rem)] text-chalk/90">
+            <span key={w} className="display flex items-center gap-10 px-5 text-[clamp(1.6rem,5.6vw,4.75rem)] text-chalk/90">
               {w}
               <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden>
                 <path d="M14 1 27 14 14 27 1 14Z" fill="none" stroke="#FCEE2E" strokeWidth="3" />

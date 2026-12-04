@@ -55,7 +55,7 @@ export default async function AboutPage() {
             <Eyebrow index="02" className="mb-8 text-chalk/70">{t("Core values")}</Eyebrow>
             <ul className="flex flex-wrap gap-x-10 gap-y-2">
               {coreValues.map((v, i) => (
-                <FadeIn as="li" key={v} delay={i * 0.06} className="display text-[clamp(2.1rem,5.6vw,4.75rem)] text-chalk/90 [&:nth-child(3n+2)]:text-yellow [&:nth-child(3n)]:text-sky">
+                <FadeIn as="li" key={v} delay={i * 0.06} className="display text-[clamp(1.6rem,5.6vw,4.75rem)] text-chalk/90 [&:nth-child(3n+2)]:text-yellow [&:nth-child(3n)]:text-sky">
                   {v}
                 </FadeIn>
               ))}

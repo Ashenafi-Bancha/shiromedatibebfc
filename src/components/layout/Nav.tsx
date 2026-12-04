@@ -85,7 +85,7 @@ export function Nav() {
               {t("Member login")}
             </Link>
             <LangSwitch />
-            <ButtonLink href="/membership" className="hidden !px-5 !py-2.5 sm:inline-flex">
+            <ButtonLink href="/membership" className="hidden whitespace-nowrap !px-5 !py-2.5 sm:inline-flex">
               {t("Join the club")}
             </ButtonLink>
             <button
