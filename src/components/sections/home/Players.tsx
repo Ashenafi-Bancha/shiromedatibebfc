@@ -2,17 +2,19 @@ import { Container, EmptyState, SectionHeading } from "@/components/ui/primitive
 import { FadeIn } from "@/components/ui/motion";
 import { PlayerCard } from "@/components/ui/cards";
 import { ButtonLink } from "@/components/ui/Button";
+import { getT } from "@/i18n/server";
 
 type P = Parameters<typeof PlayerCard>[0]["p"];
 
-export function Players({ players }: { players: P[] }) {
+export async function Players({ players }: { players: P[] }) {
+  const { t } = await getT();
   return (
-    <section aria-label="Featured players" className="bg-ink py-24 text-chalk sm:py-36">
+    <section aria-label={t("Featured players")} className="bg-ink py-24 text-chalk sm:py-36">
       <Container>
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading eyebrow="Featured players" index="04" title="Faces of the club" />
+          <SectionHeading eyebrow={t("Featured players")} index="04" title={t("Faces of the club")} />
           <ButtonLink href="/players" variant="outline" className="self-start text-chalk lg:self-auto" arrow>
-            All players
+            {t("All players")}
           </ButtonLink>
         </div>
         {players.length ? (
@@ -26,8 +28,8 @@ export function Players({ players }: { players: P[] }) {
         ) : (
           <EmptyState
             className="mt-14"
-            title="Player profiles are on their way"
-            body="The club is preparing approved player profiles. Youth player information is only published with consent."
+            title={t("Player profiles are on their way")}
+            body={t("The club is preparing approved player profiles. Youth player information is only published with consent.")}
           />
         )}
       </Container>

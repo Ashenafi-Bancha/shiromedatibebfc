@@ -4,6 +4,7 @@ import { Container, PageHero } from "@/components/ui/primitives";
 import { CLUB_PHOTOS } from "@/lib/club-photos";
 import { MediaWall } from "@/components/sections/MediaWall";
 import { VideoEmbed } from "@/components/ui/VideoEmbed";
+import { getT } from "@/i18n/server";
 
 export const metadata: Metadata = {
   title: "Media",
@@ -13,14 +14,14 @@ export const metadata: Metadata = {
 export const revalidate = 300;
 
 export default async function MediaPage() {
-  const galleries = await getGalleries();
+  const [galleries, { t }] = await Promise.all([getGalleries(), getT()]);
   const videos = galleries.flatMap((g) => g.media.filter((m) => m.kind === "VIDEO").map((m) => ({ ...m, gallery: g.title })));
   const albums = galleries
     .map((g) => ({ title: g.title, description: g.description, photos: g.media.filter((m) => m.kind === "PHOTO").map((m) => ({ src: m.url, alt: m.alt || m.caption || g.title })) }))
     .filter((a) => a.photos.length);
   return (
     <>
-      <PageHero eyebrow="Media" title="Photos & highlights" lead="Matchdays, training, tournaments and the community around the club." />
+      <PageHero eyebrow={t("Media")} title={t("Photos & highlights")} lead={t("Matchdays, training, tournaments and the community around the club.")} />
       <section className="bg-ink pb-24 text-chalk">
         <Container className="space-y-20">
           {albums.map((a) => (
@@ -32,7 +33,7 @@ export default async function MediaPage() {
           ))}
           {videos.length > 0 && (
             <div>
-              <h2 className="display text-[length:var(--text-display-sm)]">Video highlights</h2>
+              <h2 className="display text-[length:var(--text-display-sm)]">{t("Video highlights")}</h2>
               <div className="mt-8 grid gap-6 md:grid-cols-2">
                 {videos.map((v) => (
                   <figure key={v.id}>
@@ -44,8 +45,8 @@ export default async function MediaPage() {
             </div>
           )}
           <div>
-            <h2 className="display text-[length:var(--text-display-sm)]">Around the club</h2>
-            <MediaWall photos={CLUB_PHOTOS.map((p) => ({ src: p.src, alt: p.alt }))} />
+            <h2 className="display text-[length:var(--text-display-sm)]">{t("Around the club")}</h2>
+            <MediaWall photos={CLUB_PHOTOS.map((p) => ({ src: p.src, alt: t(p.alt) }))} />
           </div>
         </Container>
       </section>

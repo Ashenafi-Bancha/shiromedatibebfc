@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/primitives";
 import { FadeIn } from "@/components/ui/motion";
+import { getT } from "@/i18n/server";
 
 /** Highlights one word (ጥበበኛ / "wise" — the "Tibeb" in the club's name) in brand yellow. */
 function highlight(text: string, word: RegExp): ReactNode[] {
@@ -21,8 +22,9 @@ const Diamond = ({ color }: { color: string }) => (
   </svg>
 );
 
-export function Motto({ amharic, english, tone = "dark" }: { amharic: string; english: string; tone?: "dark" | "light" }) {
+export async function Motto({ amharic, english, tone = "dark" }: { amharic: string; english: string; tone?: "dark" | "light" }) {
   if (!amharic && !english) return null;
+  const { lang } = await getT();
   const dark = tone === "dark";
   return (
     <section aria-labelledby="motto-title" className={`relative overflow-hidden py-20 sm:py-28 ${dark ? "grain bg-ink text-chalk" : "surface-light"}`}>
@@ -31,7 +33,7 @@ export function Motto({ amharic, english, tone = "dark" }: { amharic: string; en
         <FadeIn y={10}>
           <p id="motto-title" className={`eyebrow flex items-center justify-center gap-3 ${dark ? "text-chalk/60" : "text-weave/60"}`}>
             <Diamond color="#1CB6DE" />
-            Our motto <span className="ethiopic tracking-normal">· መሪ ቃል</span>
+            {lang === "am" ? <span className="ethiopic tracking-normal">መሪ ቃላችን</span> : <>Our motto <span className="ethiopic tracking-normal">· መሪ ቃል</span></>}
             <Diamond color="#86C23A" />
           </p>
         </FadeIn>
@@ -43,7 +45,7 @@ export function Motto({ amharic, english, tone = "dark" }: { amharic: string; en
               </blockquote>
             </FadeIn>
           )}
-          {english && (
+          {english && lang === "en" && (
             <FadeIn delay={0.25}>
               <figcaption className={`mx-auto mt-8 max-w-3xl text-lg leading-relaxed sm:text-2xl ${dark ? "text-chalk/70" : "text-weave/70"}`}>
                 “{highlight(english, /(\bwise\b)/i)}”

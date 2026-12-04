@@ -7,9 +7,10 @@ import { Marquee } from "@/components/ui/motion";
 import { ButtonLink } from "@/components/ui/Button";
 import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { SOCIAL_ICONS, type SocialKey } from "@/lib/social-icons";
+import { getT } from "@/i18n/server";
 
 export async function Footer() {
-  const s = await getSettings();
+  const [s, { t, lang }] = await Promise.all([getSettings(), getT()]);
   // Every network is shown; it becomes a live link once its URL is set in Admin → Settings.
   // TODO: confirm with client — the official social media links.
   const socials: { key: SocialKey; href?: string | null }[] = [
@@ -23,14 +24,14 @@ export async function Footer() {
   const contacts = [
     {
       icon: MapPin,
-      label: "Location",
+      label: t("Location"),
       // TODO: confirm with client — full street address / training ground.
-      value: s?.address ?? "Shiromeda, Addis Ababa, Ethiopia",
+      value: t(s?.address ?? "Shiromeda, Addis Ababa, Ethiopia"),
       href: null as string | null,
     },
-    { icon: Phone, label: "Phone", value: s?.phone ?? "To be announced", href: s?.phone ? `tel:${s.phone.replace(/\s/g, "")}` : null },
-    { icon: Mail, label: "Email", value: s?.email ?? "To be announced", href: s?.email ? `mailto:${s.email}` : null },
-    { icon: MessageSquare, label: "Message", value: "Send us a message", href: "/contact" },
+    { icon: Phone, label: t("Phone"), value: s?.phone ?? t("To be announced"), href: s?.phone ? `tel:${s.phone.replace(/\s/g, "")}` : null },
+    { icon: Mail, label: t("Email"), value: s?.email ?? t("To be announced"), href: s?.email ? `mailto:${s.email}` : null },
+    { icon: MessageSquare, label: t("Message"), value: t("Send us a message"), href: "/contact" },
   ];
 
   return (
@@ -38,7 +39,7 @@ export async function Footer() {
       <div className="tibeb-border" aria-hidden />
       <div className="border-b border-white/10 py-8">
         <Marquee>
-          {["Developing talent", "Building futures", "Inspiring football", "Since 2004 E.C.", "ሽሮሜዳ ጥበብ"].map((w) => (
+          {[t("Developing talent"), t("Building futures"), t("Inspiring football"), t("Since 2004 E.C."), lang === "am" ? "Shiromeda Tibeb FC" : "ሽሮሜዳ ጥበብ"].map((w) => (
             <span key={w} className="display flex items-center gap-10 px-5 text-[clamp(2.1rem,5.6vw,4.75rem)] text-chalk/90">
               {w}
               <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden>
@@ -51,46 +52,46 @@ export async function Footer() {
       <Container className="grid gap-14 py-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="flex items-center gap-4">
-            <Image src="/images/crest.webp" alt="Shiromeda Tibeb FC crest" width={72} height={72} />
+            <Image src="/images/crest.webp" alt={t("Shiromeda Tibeb FC crest")} width={72} height={72} />
             <div>
               <p className="display text-3xl">{s?.clubName ?? "Shiromeda Tibeb FC"}</p>
               <p className="ethiopic text-chalk/60">{s?.clubNameAmharic ?? "ሽሮሜዳ ጥበብ እግር ኳስ ክለብ"}</p>
             </div>
           </div>
-          <p className="mt-6 max-w-md text-chalk/60">Founded {s?.foundedLabel ?? "2004 E.C."}. A club and academy for Shiromeda and for Addis Ababa, from U7 to the Main Team.</p>
+          <p className="mt-6 max-w-md text-chalk/60">{t("Founded {year}. A club and academy for Shiromeda and for Addis Ababa, from U7 to the Main Team.", { year: t(s?.foundedLabel ?? "2004 E.C.") })}</p>
           {(s ? s.mottoAmharic : MOTTO_AM) && (
             <blockquote className="mt-6 max-w-md border-l-2 border-yellow pl-4">
               <p lang="am" className="ethiopic text-base leading-relaxed text-chalk/85">{s ? s.mottoAmharic : MOTTO_AM}</p>
-              {(s ? s.motto : MOTTO_EN) && <p className="mt-2 text-sm italic text-chalk/55">{s ? s.motto : MOTTO_EN}</p>}
+              {lang === "en" && (s ? s.motto : MOTTO_EN) && <p className="mt-2 text-sm italic text-chalk/55">{s ? s.motto : MOTTO_EN}</p>}
             </blockquote>
           )}
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/membership">Become a member</ButtonLink>
+            <ButtonLink href="/membership">{t("Become a member")}</ButtonLink>
             <ButtonLink href="/sponsorship" variant="outline">
-              Partner with us
+              {t("Partner with us")}
             </ButtonLink>
           </div>
         </div>
         <nav aria-label="Footer" className="grid gap-10 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
           <div>
-            <p className="eyebrow mb-5 text-chalk/50">Club</p>
+            <p className="eyebrow mb-5 text-chalk/50">{t("Club")}</p>
             <ul className="space-y-3">
               {NAV.map((l) => (
                 <li key={l.href}>
                   <Link className="link-underline text-chalk/80 hover:text-chalk" href={l.href}>
-                    {l.label}
+                    {t(l.label)}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <p className="eyebrow mb-5 text-chalk/50">Get involved</p>
+            <p className="eyebrow mb-5 text-chalk/50">{t("Get involved")}</p>
             <ul className="space-y-3">
               {[{ href: "/membership", label: "Membership" }, ...NAV_SECONDARY, { href: "/account", label: "Member portal" }].map((l) => (
                 <li key={l.href}>
                   <Link className="link-underline text-chalk/80 hover:text-chalk" href={l.href}>
-                    {l.label}
+                    {t(l.label)}
                   </Link>
                 </li>
               ))}
@@ -102,11 +103,11 @@ export async function Footer() {
         <Container className="py-14">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="eyebrow text-yellow">Get in touch</p>
-              <h2 id="footer-contact" className="display mt-3 text-[length:var(--text-display-sm)]">Contact the club</h2>
+              <p className="eyebrow text-yellow">{t("Get in touch")}</p>
+              <h2 id="footer-contact" className="display mt-3 text-[length:var(--text-display-sm)]">{t("Contact the club")}</h2>
             </div>
             <div>
-              <p className="eyebrow mb-3 text-chalk/50">Follow us</p>
+              <p className="eyebrow mb-3 text-chalk/50">{t("Follow us")}</p>
               <ul className="flex flex-wrap gap-2.5">
                 {socials.map(({ key, href }) => {
                   const icon = SOCIAL_ICONS[key];
@@ -122,15 +123,15 @@ export async function Footer() {
                           href={href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`Shiromeda Tibeb FC on ${icon.title}`}
+                          aria-label={t("Shiromeda Tibeb FC on {network}", { network: icon.title })}
                           className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-chalk/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-yellow hover:bg-yellow hover:text-ink hover:shadow-[0_8px_24px_-8px_rgba(252,238,46,0.6)] focus-visible:border-yellow focus-visible:bg-yellow focus-visible:text-ink"
                         >
                           {svg}
                         </a>
                       ) : (
                         <span
-                          title={`${icon.title} — coming soon`}
-                          aria-label={`${icon.title} — coming soon`}
+                          title={t("{network} — coming soon", { network: icon.title })}
+                          aria-label={t("{network} — coming soon", { network: icon.title })}
                           className="grid h-11 w-11 cursor-default place-items-center rounded-full border border-white/10 text-chalk/35 transition-colors duration-300 hover:border-yellow/60 hover:text-yellow"
                         >
                           {svg}
@@ -174,13 +175,13 @@ export async function Footer() {
         </Container>
       </section>
       <Container className="flex flex-col justify-between gap-3 border-t border-white/10 py-6 text-xs text-chalk/45 sm:flex-row">
-        <p>© {new Date().getFullYear()} Shiromeda Tibeb FC. All rights reserved.</p>
+        <p>{t("© {year} Shiromeda Tibeb FC. All rights reserved.", { year: new Date().getFullYear() })}</p>
         <p className="flex gap-5">
           <Link href="/verify" className="hover:text-chalk">
-            Verify a membership
+            {t("Verify a membership")}
           </Link>
           <Link href="/admin" className="hover:text-chalk">
-            Staff sign-in
+            {t("Staff sign-in")}
           </Link>
         </p>
       </Container>

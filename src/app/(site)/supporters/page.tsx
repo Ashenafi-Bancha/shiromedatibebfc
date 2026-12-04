@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getSponsors, getSupporters } from "@/server/queries";
 import { Container, EmptyState, PageHero } from "@/components/ui/primitives";
 import { FadeIn, Marquee, RevealImage } from "@/components/ui/motion";
+import { getT } from "@/i18n/server";
 
 export const metadata: Metadata = {
   title: "Supporters & Partners",
@@ -18,25 +19,26 @@ export default async function SupportersPage() {
     getSupporters(),
     getSponsors(),
   ]);
+  const { t, lang } = await getT();
   const current = sponsors.filter((s) => s.isCurrent);
   const past = sponsors.filter((s) => !s.isCurrent);
   return (
     <>
       <PageHero
-        eyebrow="With thanks"
-        title="The people who carried us"
-        lead="Every season has been possible because someone stood behind the club. This wall says thank you, and invites you to join them."
+        eyebrow={t("With thanks")}
+        title={t("The people who carried us")}
+        lead={t("Every season has been possible because someone stood behind the club. This wall says thank you, and invites you to join them.")}
       />
       <section className="surface-light py-20 sm:py-28">
         <Container className="space-y-20">
           {current.length > 0 && (
             <LogoGrid
-              title="Current partners"
+              title={t("Current partners")}
               items={current.map((s) => ({
                 id: s.id,
                 name: s.name,
                 logo: s.logoUrl,
-                sub: s.package?.name ?? null,
+                sub: s.package?.name ? t(s.package.name) : null,
               }))}
             />
           )}
@@ -44,15 +46,15 @@ export default async function SupportersPage() {
             <div>
               <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
                 <h2 className="display text-[length:var(--text-display-md)] lg:col-span-7">
-                  Thank you for standing with us
+                  {t("Thank you for standing with us")}
                 </h2>
                 <p className="text-lg text-weave/70 lg:col-span-5">
-                  Organisations, businesses and friends of the club who have
-                  backed Shiromeda Tibeb FC. Boots, kits, time and belief. We
-                  remember every one of them.
-                  <span lang="am" className="ethiopic mt-2 block text-weave">
-                    ከልብ እናመሰግናለን!
-                  </span>
+                  {t("Organisations, businesses and friends of the club who have backed Shiromeda Tibeb FC. Boots, kits, time and belief. We remember every one of them.")}
+                  {lang === "en" && (
+                    <span lang="am" className="ethiopic mt-2 block text-weave">
+                      ከልብ እናመሰግናለን!
+                    </span>
+                  )}
                 </p>
               </div>
               <FadeIn className="relative -mx-4 mt-14 sm:mx-0">
@@ -64,7 +66,7 @@ export default async function SupportersPage() {
                   className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-chalk to-transparent sm:w-28"
                   aria-hidden
                 />
-                <Marquee reverse duration={70} className="py-4">
+                <Marquee duration={70} className="py-4">
                   {[...supporters, ...supporters].map((s, i) => (
                     <figure
                       key={`${s.id}-${i}`}
@@ -84,7 +86,7 @@ export default async function SupportersPage() {
                           ) : (
                             <Image
                               src={s.logoUrl}
-                              alt={`${s.name} logo`}
+                              alt={t("{name} logo", { name: s.name })}
                               width={320}
                               height={160}
                               className="max-h-24 w-auto max-w-[85%] object-contain"
@@ -119,12 +121,12 @@ export default async function SupportersPage() {
             <div className="grid items-center gap-10 lg:grid-cols-2">
               <EmptyState
                 tone="light"
-                title="Our thank-you wall is being prepared"
-                body="The club is confirming the names of past and present supporters, and how each would like to be recognised, before publishing them."
+                title={t("Our thank-you wall is being prepared")}
+                body={t("The club is confirming the names of past and present supporters, and how each would like to be recognised, before publishing them.")}
               />
               <RevealImage
                 src="/images/recognition.webp"
-                alt="Club representatives presenting a framed shirt in recognition of support"
+                alt={t("Club representatives presenting a framed shirt in recognition of support")}
                 sizes="(min-width:1024px) 45vw, 90vw"
                 className="aspect-[4/5] rounded-[var(--radius-card)]"
               />
@@ -132,7 +134,7 @@ export default async function SupportersPage() {
           )}
           {past.length > 0 && (
             <LogoGrid
-              title="Past partners"
+              title={t("Past partners")}
               items={past.map((s) => ({
                 id: s.id,
                 name: s.name,
@@ -153,17 +155,15 @@ export default async function SupportersPage() {
           aria-hidden
         />
         <Container className="relative">
-          <p className="eyebrow text-yellow">Your name could be next</p>
+          <p className="eyebrow text-yellow">{t("Your name could be next")}</p>
           <h2
             id="join-them"
             className="display mt-4 max-w-[16ch] text-[length:var(--text-display-lg)]"
           >
-            Stand with us, like they did
+            {t("Stand with us, like they did")}
           </h2>
           <p className="mt-6 max-w-2xl text-lg text-chalk/70">
-            Behind every training session there is a ball someone donated, a kit
-            someone paid for, a ride someone gave. Join the people on this wall
-            and help raise a wise, disciplined generation in Shiromeda.
+            {t("Behind every training session there is a ball someone donated, a kit someone paid for, a ride someone gave. Join the people on this wall and help raise a wise, disciplined generation in Shiromeda.")}
           </p>
           <ul className="mt-14 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-white/10 md:grid-cols-3">
             {[
@@ -194,11 +194,11 @@ export default async function SupportersPage() {
                   href={o.href}
                   className="group flex h-full flex-col p-8 transition-colors hover:bg-white/[0.04] sm:p-10"
                 >
-                  <span className={`eyebrow ${o.c}`}>{o.k}</span>
-                  <span className="display mt-3 text-4xl">{o.t}</span>
-                  <span className="mt-3 text-chalk/65">{o.d}</span>
+                  <span className={`eyebrow ${o.c}`}>{t(o.k)}</span>
+                  <span className="display mt-3 text-4xl">{t(o.t)}</span>
+                  <span className="mt-3 text-chalk/65">{t(o.d)}</span>
                   <span className="eyebrow mt-8 text-chalk/80 transition-transform group-hover:translate-x-1">
-                    Get started →
+                    {t("Get started")} →
                   </span>
                 </Link>
               </FadeIn>

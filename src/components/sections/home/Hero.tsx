@@ -2,14 +2,16 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/primitives";
 import { FadeIn, Marquee, SplitReveal } from "@/components/ui/motion";
+import { getT } from "@/i18n/server";
 
 const CATEGORIES = ["U7", "U10", "U13", "U15", "U17", "Main Team"];
 
-export function Hero({ headline, intro, founded }: { headline: string; intro: string; founded: string }) {
-  // Headline is editable in the admin; split on sentence ends to get one line per idea.
-  const lines = headline.split(/(?<=\.)\s+/).filter(Boolean);
+export async function Hero({ headline, intro, founded }: { headline: string; intro: string; founded: string }) {
+  const { t, lang } = await getT();
+  // Headline is editable in the admin; split on sentence ends (. or ።) to get one line per idea.
+  const lines = headline.split(/(?<=[.።])\s+/).filter(Boolean);
   return (
-    <section aria-label="Introduction" className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink">
+    <section aria-label={t("Introduction")} className="grain relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink">
       {/* Team photo background */}
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
         <Image
@@ -31,10 +33,10 @@ export function Hero({ headline, intro, founded }: { headline: string; intro: st
       <Container className="relative z-[2] flex flex-1 flex-col justify-center pb-40 pt-32 lg:pb-36">
         <FadeIn y={10} delay={0.1}>
           <p className="eyebrow flex flex-wrap items-center gap-x-4 gap-y-2 text-chalk/70">
-            <span className="text-yellow">Est. {founded}</span>
+            <span className="text-yellow">{t("Est. {year}", { year: t(founded) })}</span>
             <span className="h-px w-8 bg-chalk/40" aria-hidden />
-            <span>Shiromeda · Addis Ababa</span>
-            <span className="ethiopic text-sm tracking-normal text-chalk/60">ሽሮሜዳ ጥበብ</span>
+            <span>{t("Shiromeda · Addis Ababa")}</span>
+            {lang === "en" && <span className="ethiopic text-sm tracking-normal text-chalk/60">ሽሮሜዳ ጥበብ</span>}
           </p>
         </FadeIn>
         <h1 className="display mt-6 text-[clamp(2.6rem,7vw,8rem)] text-chalk" aria-label={headline}>
@@ -56,13 +58,13 @@ export function Hero({ headline, intro, founded }: { headline: string; intro: st
         )}
         <FadeIn delay={0.95} className="mt-10 flex flex-wrap items-center gap-3">
           <ButtonLink href="/about" arrow>
-            Explore the club
+            {t("Explore the club")}
           </ButtonLink>
           <ButtonLink href="/membership" variant="outline" className="text-chalk">
-            Join the community
+            {t("Join the community")}
           </ButtonLink>
           <ButtonLink href="/support" variant="ghost" className="text-chalk" arrow>
-            Support the club
+            {t("Support the club")}
           </ButtonLink>
         </FadeIn>
       </Container>
@@ -71,7 +73,7 @@ export function Hero({ headline, intro, founded }: { headline: string; intro: st
         <Marquee>
           {[...CATEGORIES, ...CATEGORIES].map((c, i) => (
             <span key={i} className="display flex items-center gap-8 px-4 text-2xl text-chalk/80 sm:text-3xl">
-              {c}
+              {t(c)}
               <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden>
                 <path d="M7 0 14 7 7 14 0 7Z" fill={i % 3 === 0 ? "#FCEE2E" : i % 3 === 1 ? "#1CB6DE" : "#86C23A"} />
               </svg>
@@ -80,7 +82,7 @@ export function Hero({ headline, intro, founded }: { headline: string; intro: st
         </Marquee>
       </div>
       <a href="#club" className="eyebrow absolute bottom-24 right-6 z-[2] hidden items-center gap-3 text-chalk/60 hover:text-chalk lg:flex">
-        Scroll
+        {t("Scroll")}
         <span className="relative block h-10 w-px overflow-hidden bg-chalk/20" aria-hidden>
           <span className="absolute inset-x-0 top-0 h-1/2 animate-pulse bg-yellow" />
         </span>

@@ -19,8 +19,8 @@
   --color-mute: #8b958e;
   --color-danger: #ff5a4e;
 
-  --font-display: var(--font-big-shoulders), "Arial Narrow", sans-serif;
-  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-big-shoulders), var(--font-ethiopic), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-instrument), var(--font-ethiopic), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --font-ethiopic: var(--font-ethiopic), "Nyala", serif;
 
@@ -120,6 +120,35 @@ body {
   font-family: var(--font-ethiopic);
   text-transform: none;
   letter-spacing: 0;
+}
+
+/* Amharic: Ethiopic script needs more line height, no tracking, and a little less size than the condensed Latin display face. */
+:root:lang(am) {
+  --text-display-xl: clamp(2.3rem, 7.2vw, 8.25rem);
+  --text-display-lg: clamp(1.95rem, 4.9vw, 5.5rem);
+  --text-display-md: clamp(1.65rem, 3.4vw, 3.5rem);
+  --text-display-sm: clamp(1.35rem, 2.2vw, 2.15rem);
+}
+/* Sections forced to English (the admin) keep the Latin sizes. */
+:root:lang(am) [lang="en"] {
+  --text-display-xl: clamp(2.8rem, 9vw, 10.5rem);
+  --text-display-lg: clamp(2.3rem, 6vw, 6.75rem);
+  --text-display-md: clamp(1.9rem, 4.1vw, 4.25rem);
+  --text-display-sm: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+:lang(am) .display {
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.22;
+}
+:lang(am) .eyebrow {
+  font-family: var(--font-ethiopic), var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+:lang(am) body {
+  line-height: 1.7;
 }
 
 /* Film grain */

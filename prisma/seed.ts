@@ -3,6 +3,7 @@
  * Copy marked TODO is brand-appropriate draft text to be confirmed by the club. */
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { SETTINGS_AM, TEAM_INTRO_AM } from "./amharic-content";
 
 const db = new PrismaClient();
 
@@ -45,6 +46,7 @@ async function main() {
       address: "Shiromeda, Addis Ababa, Ethiopia",
       paymentInstructions:
         "When you transfer, write your full name as the reason or remark so we can match your payment quickly.",
+      ...SETTINGS_AM,
       seoTitle: "Shiromeda Tibeb FC — Official Club Website",
       seoDescription:
         "Official home of Shiromeda Tibeb FC, an Addis Ababa football club and academy founded in 2004 E.C. Teams from U7 to the Main Team, match centre, news, membership and sponsorship.",
@@ -120,7 +122,7 @@ async function main() {
     },
   ];
   for (const [i, t] of teams.entries()) {
-    await db.team.upsert({ where: { slug: t.slug }, update: {}, create: { ...t, order: i } });
+    await db.team.upsert({ where: { slug: t.slug }, update: {}, create: { ...t, introAm: TEAM_INTRO_AM[t.slug] ?? "", order: i } });
   }
 
   // ── Venues ──

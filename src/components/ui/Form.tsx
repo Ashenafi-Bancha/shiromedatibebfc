@@ -7,20 +7,29 @@ import clsx from "clsx";
 import type { ReactNode } from "react";
 import type { FormState } from "@/lib/form";
 import { EASE } from "@/lib/site";
+import { useT } from "@/i18n/client";
+
+/** Translate plain-string props; leave elements alone. */
+function useTx() {
+  const t = useT();
+  return <V,>(v: V): V => (typeof v === "string" && v ? (t(v) as V) : v);
+}
 
 type Common = { name: string; label: string; state?: FormState; hint?: ReactNode; required?: boolean; className?: string };
 
 function Label({ name, label, required }: { name: string; label: string; required?: boolean }) {
+  const t = useT();
   return (
     <label htmlFor={name} className="mb-2 block text-sm font-medium">
-      {label}
-      {required ? <span className="text-danger"> *</span> : <span className="opacity-50"> (optional)</span>}
+      {t(label)}
+      {required ? <span className="text-danger"> *</span> : <span className="opacity-50"> {t("(optional)")}</span>}
     </label>
   );
 }
 
 function Err({ name, state }: { name: string; state?: FormState }) {
-  const e = state?.errors?.[name];
+  const tx = useTx();
+  const e = tx(state?.errors?.[name]);
   return (
     <AnimatePresence>
       {e && (
@@ -32,7 +41,8 @@ function Err({ name, state }: { name: string; state?: FormState }) {
   );
 }
 
-export function Field({ name, label, state, hint, required, className, type = "text", defaultValue, ...rest }: Common & Omit<React.InputHTMLAttributes<HTMLInputElement>, "name">) {
+export function Field({ name, label, state, hint, required, className, type = "text", defaultValue, placeholder, ...rest }: Common & Omit<React.InputHTMLAttributes<HTMLInputElement>, "name">) {
+  const tx = useTx();
   const invalid = !!state?.errors?.[name];
   return (
     <div className={className}>
@@ -45,51 +55,55 @@ export function Field({ name, label, state, hint, required, className, type = "t
         defaultValue={type === "file" || type === "password" ? undefined : (state?.values?.[name] ?? defaultValue)}
         aria-invalid={invalid || undefined}
         aria-describedby={clsx(invalid && `${name}-error`, hint && `${name}-hint`) || undefined}
+        placeholder={tx(placeholder)}
         className={clsx("field", type === "file" && "file:mr-4 file:rounded-full file:border-0 file:bg-sky file:px-4 file:py-2 file:text-sm file:font-semibold file:text-ink")}
         {...rest}
       />
-      {hint && <p id={`${name}-hint`} className="mt-1.5 text-xs opacity-60">{hint}</p>}
+      {hint && <p id={`${name}-hint`} className="mt-1.5 text-xs opacity-60">{tx(hint)}</p>}
       <Err name={name} state={state} />
     </div>
   );
 }
 
-export function TextArea({ name, label, state, hint, required, className, defaultValue, rows = 5, ...rest }: Common & Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "name">) {
+export function TextArea({ name, label, state, hint, required, className, defaultValue, rows = 5, placeholder, ...rest }: Common & Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "name">) {
+  const tx = useTx();
   const invalid = !!state?.errors?.[name];
   return (
     <div className={className}>
       <Label name={name} label={label} required={required} />
-      <textarea id={name} name={name} rows={rows} required={required} defaultValue={state?.values?.[name] ?? defaultValue} aria-invalid={invalid || undefined} aria-describedby={invalid ? `${name}-error` : undefined} className="field resize-y" {...rest} />
-      {hint && <p className="mt-1.5 text-xs opacity-60">{hint}</p>}
+      <textarea id={name} name={name} rows={rows} required={required} defaultValue={state?.values?.[name] ?? defaultValue} aria-invalid={invalid || undefined} aria-describedby={invalid ? `${name}-error` : undefined} placeholder={tx(placeholder)} className="field resize-y" {...rest} />
+      {hint && <p className="mt-1.5 text-xs opacity-60">{tx(hint)}</p>}
       <Err name={name} state={state} />
     </div>
   );
 }
 
 export function Select({ name, label, state, hint, required, className, options, defaultValue, placeholder }: Common & { options: { value: string; label: string }[]; defaultValue?: string; placeholder?: string }) {
+  const tx = useTx();
   const invalid = !!state?.errors?.[name];
   return (
     <div className={className}>
       <Label name={name} label={label} required={required} />
       <select id={name} name={name} required={required} defaultValue={state?.values?.[name] ?? defaultValue ?? ""} aria-invalid={invalid || undefined} aria-describedby={invalid ? `${name}-error` : undefined} className="field">
-        {placeholder !== undefined && <option value="">{placeholder}</option>}
+        {placeholder !== undefined && <option value="">{tx(placeholder)}</option>}
         {options.map((o) => (
-          <option key={o.value} value={o.value}>{o.label}</option>
+          <option key={o.value} value={o.value}>{tx(o.label)}</option>
         ))}
       </select>
-      {hint && <p className="mt-1.5 text-xs opacity-60">{hint}</p>}
+      {hint && <p className="mt-1.5 text-xs opacity-60">{tx(hint)}</p>}
       <Err name={name} state={state} />
     </div>
   );
 }
 
 export function Checkbox({ name, label, state, required, defaultChecked }: { name: string; label: ReactNode; state?: FormState; required?: boolean; defaultChecked?: boolean }) {
+  const tx = useTx();
   const invalid = !!state?.errors?.[name];
   return (
     <div>
       <label className="flex cursor-pointer items-start gap-3 text-sm">
         <input type="checkbox" name={name} value="on" required={required} defaultChecked={defaultChecked ?? state?.values?.[name] === "on"} aria-invalid={invalid || undefined} className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--color-sky)]" />
-        <span>{label}</span>
+        <span>{tx(label)}</span>
       </label>
       <Err name={name} state={state} />
     </div>
@@ -110,6 +124,8 @@ export function Honeypot() {
 
 export function Submit({ children, className, tone = "yellow" }: { children: ReactNode; className?: string; tone?: "yellow" | "dark" | "sky" }) {
   const { pending } = useFormStatus();
+  const tx = useTx();
+  const t = useT();
   return (
     <button
       type="submit"
@@ -124,12 +140,13 @@ export function Submit({ children, className, tone = "yellow" }: { children: Rea
       )}
     >
       {pending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-      {pending ? "Sending…" : children}
+      {pending ? t("Sending…") : tx(children)}
     </button>
   );
 }
 
 export function FormMessage({ state }: { state: FormState }) {
+  const tx = useTx();
   return (
     <div aria-live="polite">
       <AnimatePresence mode="wait">
@@ -143,7 +160,7 @@ export function FormMessage({ state }: { state: FormState }) {
             className={clsx("flex items-start gap-3 rounded-[var(--radius-card)] border p-4 text-sm", state.ok ? "border-green/50 bg-green/10" : "border-danger/50 bg-danger/10")}
           >
             {state.ok ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green" aria-hidden /> : <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-danger" aria-hidden />}
-            <p>{state.message}</p>
+            <p>{tx(state.message)}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -152,14 +169,15 @@ export function FormMessage({ state }: { state: FormState }) {
 }
 
 export function SuccessPanel({ title, children }: { title: string; children?: ReactNode }) {
+  const tx = useTx();
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }} className="rounded-[var(--radius-card)] border border-green/40 bg-green/10 p-8 text-center">
       <motion.svg width="64" height="64" viewBox="0 0 64 64" className="mx-auto" aria-hidden>
         <motion.path d="M32 4 60 32 32 60 4 32Z" fill="none" stroke="#86C23A" strokeWidth="4" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.8, ease: EASE }} />
         <motion.path d="M22 33l7 7 13-15" fill="none" stroke="#86C23A" strokeWidth="4" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, delay: 0.6, ease: EASE }} />
       </motion.svg>
-      <p className="display mt-4 text-4xl">{title}</p>
-      {children && <div className="mx-auto mt-3 max-w-md text-sm opacity-80">{children}</div>}
+      <p className="display mt-4 text-4xl">{tx(title)}</p>
+      {children && <div className="mx-auto mt-3 max-w-md text-sm opacity-80">{tx(children)}</div>}
     </motion.div>
   );
 }

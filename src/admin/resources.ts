@@ -95,6 +95,7 @@ export const RESOURCES: ResourceDef[] = [
       slug,
       order,
       { name: "intro", label: "Introduction", type: "textarea", max: 1000, wide: true },
+      { name: "introAm", label: "Introduction (Amharic)", type: "textarea", max: 1000, wide: true },
       { name: "photoUrl", label: "Team photo", type: "image", wide: true },
       { name: "competition", label: "Competition", type: "text", max: 120 },
       { name: "isMainTeam", label: "This is the Main Team", type: "boolean" },

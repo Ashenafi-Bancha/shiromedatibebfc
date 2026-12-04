@@ -3,6 +3,14 @@
 import Image from "next/image";
 import { useState } from "react";
 import clsx from "clsx";
+import { useT } from "@/i18n/client";
+
+/** Renders **bold** and `mono` marks inside a (translated) sentence. */
+function rich(s: string) {
+  return s.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) =>
+    part.startsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part.startsWith("`") ? <span key={i} className="font-mono">{part.slice(1, -1)}</span> : part,
+  );
+}
 
 type Tone = "light" | "dark";
 type Provider = "cbe" | "telebirr";
@@ -33,6 +41,7 @@ async function copyText(text: string) {
 }
 
 function CopyButton({ value, label, tone }: { value: string; label: string; tone: Tone }) {
+  const t = useT();
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   return (
     <>
@@ -42,7 +51,7 @@ function CopyButton({ value, label, tone }: { value: string; label: string; tone
           setState((await copyText(value)) ? "copied" : "failed");
           window.setTimeout(() => setState("idle"), 2200);
         }}
-        aria-label={`Copy ${label}`}
+        aria-label={t("Copy {label}", { label })}
         className={clsx(
           "inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] transition-colors",
           state === "copied" ? "bg-green text-ink" : tone === "dark" ? "bg-chalk text-ink hover:bg-yellow" : "bg-ink text-chalk hover:bg-sky-deep",
@@ -58,34 +67,34 @@ function CopyButton({ value, label, tone }: { value: string; label: string; tone
             <path d="M5 15V5a2 2 0 0 1 2-2h10" />
           </svg>
         )}
-        {state === "copied" ? "Copied" : state === "failed" ? "Select & copy" : "Copy"}
+        {state === "copied" ? t("Copied") : state === "failed" ? t("Select & copy") : t("Copy")}
       </button>
       <span className="sr-only" aria-live="polite">
-        {state === "copied" ? `${label} copied to clipboard` : ""}
+        {state === "copied" ? t("{label} copied to clipboard", { label }) : ""}
       </span>
     </>
   );
 }
 
-const STEPS: Record<Provider, { title: string; steps: React.ReactNode[] }> = {
+const STEPS: Record<Provider, { title: string; steps: string[] }> = {
   cbe: {
     title: "Pay with CBE",
     steps: [
-      <>Open the <strong>CBE Mobile</strong> app or CBE Birr, or go to any CBE branch.</>,
-      <>Choose <strong>Transfer → to a CBE account</strong> and paste the account number you copied.</>,
-      <>Check the account name that appears, then enter the amount.</>,
-      <>Write <strong>your full name</strong> as the reason or remark, and confirm with your PIN.</>,
-      <>Take a <strong>screenshot</strong> of the confirmation, or keep the SMS with the transaction reference (it usually starts with <span className="font-mono">FT</span>). At a branch, keep the stamped deposit slip.</>,
+      "Open the **CBE Mobile** app or CBE Birr, or go to any CBE branch.",
+      "Choose **Transfer → to a CBE account** and paste the account number you copied.",
+      "Check the account name that appears, then enter the amount.",
+      "Write **your full name** as the reason or remark, and confirm with your PIN.",
+      "Take a **screenshot** of the confirmation, or keep the SMS with the transaction reference (it usually starts with `FT`). At a branch, keep the stamped deposit slip.",
     ],
   },
   telebirr: {
     title: "Pay with telebirr",
     steps: [
-      <>Open the <strong>telebirr</strong> app, or dial <span className="font-mono">*127#</span>.</>,
-      <>Choose <strong>Send Money</strong> and paste the telebirr number you copied.</>,
-      <>Check the name that appears, then enter the amount.</>,
-      <>Confirm with your telebirr PIN.</>,
-      <>Take a <strong>screenshot</strong> of the confirmation, or keep the SMS. It contains the transaction number.</>,
+      "Open the **telebirr** app, or dial `*127#`.",
+      "Choose **Send Money** and paste the telebirr number you copied.",
+      "Check the name that appears, then enter the amount.",
+      "Confirm with your telebirr PIN.",
+      "Take a **screenshot** of the confirmation, or keep the SMS. It contains the transaction number.",
     ],
   },
 };
@@ -109,9 +118,10 @@ export function PaymentAccounts({
   receipt?: "below" | "portal";
   amount?: string;
 }) {
+  const t = useT();
   const accounts = [
-    cbe && { kind: "cbe" as const, logo: "/images/accounts/cbe.webp", name: "Commercial Bank of Ethiopia (CBE)", label: "Account number", value: cbe },
-    telebirr && { kind: "telebirr" as const, logo: "/images/accounts/telebirr.webp", name: "telebirr", label: "Phone number", value: telebirr },
+    cbe && { kind: "cbe" as const, logo: "/images/accounts/cbe.webp", name: t("Commercial Bank of Ethiopia (CBE)"), label: t("Account number"), value: cbe },
+    telebirr && { kind: "telebirr" as const, logo: "/images/accounts/telebirr.webp", name: "telebirr", label: t("Phone number"), value: telebirr },
   ].filter(Boolean) as { kind: Provider; logo: string; name: string; label: string; value: string }[];
   const [tab, setTab] = useState<Provider>(accounts[0]?.kind ?? "cbe");
   if (!accounts.length) return note ? <p className="whitespace-pre-line text-sm opacity-75">{note}</p> : null;
@@ -126,13 +136,13 @@ export function PaymentAccounts({
       {/* 1 — the accounts */}
       <div>
         <p className={clsx("eyebrow mb-4", dark ? "text-yellow" : "text-sky-deep")}>
-          Step 1 · Send {amount ? <strong>{amount}</strong> : "your contribution"} to one of our accounts
+          {t("Step {n}", { n: 1 })} · {amount ? rich(t("Send **{amount}** to one of our accounts", { amount })) : t("Send your contribution to one of our accounts")}
         </p>
         <ul className={clsx("grid gap-4", !stacked && "sm:grid-cols-2")}>
           {accounts.map((a) => (
             <li key={a.kind} className={clsx("overflow-hidden rounded-[var(--radius-card)] border", line, dark ? "bg-white/[0.04]" : "bg-chalk")}>
               <div className="grid h-28 place-items-center bg-white px-6">
-                <Image src={a.logo} alt={`${a.name} logo`} width={220} height={110} className="max-h-20 w-auto object-contain" />
+                <Image src={a.logo} alt={t("{name} logo", { name: a.name })} width={220} height={110} className="max-h-20 w-auto object-contain" />
               </div>
               <div className="p-5">
                 <p className={clsx("text-sm", muted)}>
@@ -153,9 +163,9 @@ export function PaymentAccounts({
 
       {/* 2 — how to transfer */}
       <div>
-        <p className={clsx("eyebrow mb-4", dark ? "text-yellow" : "text-sky-deep")}>Step 2 · How to transfer</p>
+        <p className={clsx("eyebrow mb-4", dark ? "text-yellow" : "text-sky-deep")}>{t("Step {n}", { n: 2 })} · {t("How to transfer")}</p>
         {accounts.length > 1 && (
-          <div role="tablist" aria-label="Payment method" className={clsx("mb-4 inline-flex rounded-full border p-1", line)}>
+          <div role="tablist" aria-label={t("Payment method")} className={clsx("mb-4 inline-flex rounded-full border p-1", line)}>
             {accounts.map((a) => (
               <button
                 key={a.kind}
@@ -169,7 +179,7 @@ export function PaymentAccounts({
                   tab === a.kind ? (dark ? "bg-chalk text-ink" : "bg-ink text-chalk") : muted,
                 )}
               >
-                {STEPS[a.kind].title}
+                {t(STEPS[a.kind].title)}
               </button>
             ))}
           </div>
@@ -178,7 +188,7 @@ export function PaymentAccounts({
           {STEPS[active.kind].steps.map((s, i) => (
             <li key={i} className="grid grid-cols-[2.5rem_1fr] gap-2 px-4 py-3 text-[15px] leading-relaxed">
               <span className={clsx("font-mono text-sm", dark ? "text-sky" : "text-sky-deep")}>{String(i + 1).padStart(2, "0")}</span>
-              <span className={dark ? "text-chalk/85" : "text-weave/85"}>{s}</span>
+              <span className={dark ? "text-chalk/85" : "text-weave/85"}>{rich(t(s))}</span>
             </li>
           ))}
         </ol>
@@ -186,14 +196,15 @@ export function PaymentAccounts({
 
       {/* 3 — send the receipt */}
       <div className={clsx("rounded-[var(--radius-card)] p-5", dark ? "bg-yellow/10 ring-1 ring-yellow/30" : "bg-yellow/25 ring-1 ring-yellow-deep/30")}>
-        <p className={clsx("eyebrow", dark ? "text-yellow" : "text-ink")}>Step 3 · Send us your receipt</p>
+        <p className={clsx("eyebrow", dark ? "text-yellow" : "text-ink")}>{t("Step {n}", { n: 3 })} · {t("Send us your receipt")}</p>
         <p className={clsx("mt-2 text-[15px] leading-relaxed", dark ? "text-chalk/85" : "text-weave/85")}>
-          {receipt === "portal" ? (
-            <>After you register, sign in to your member portal and choose <strong>Pay your contribution</strong>. </>
-          ) : (
-            <>Fill in the form {stacked ? "below" : "on this page"}: </>
+          {rich(
+            receipt === "portal"
+              ? t("After you register, sign in to your member portal and choose **Pay your contribution**. Choose how you paid, enter the amount and the **transaction reference**, and upload the **screenshot or photo of your receipt**. Club finance staff check it against the account and confirm your payment.")
+              : stacked
+                ? t("Fill in the form below: choose how you paid, enter the amount and the **transaction reference**, and upload the **screenshot or photo of your receipt**. Club finance staff check it against the account and confirm your payment.")
+                : t("Fill in the form on this page: choose how you paid, enter the amount and the **transaction reference**, and upload the **screenshot or photo of your receipt**. Club finance staff check it against the account and confirm your payment."),
           )}
-          choose how you paid, enter the amount and the <strong>transaction reference</strong>, and upload the <strong>screenshot or photo of your receipt</strong>. Club finance staff check it against the account and confirm your payment.
         </p>
       </div>
     </div>

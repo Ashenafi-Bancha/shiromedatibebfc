@@ -117,6 +117,19 @@ model SiteSettings {
   objectives      String[] @default([])
   communityImpact String   @default("")
   ambitions       String   @default("")
+  // Amharic versions of the club texts (shown when a visitor picks አማርኛ; empty = fall back to English)
+  heroHeadlineAm    String   @default("")
+  heroIntroAm       String   @default("")
+  introTextAm       String   @default("")
+  historyAm         String   @default("")
+  missionAm         String   @default("")
+  visionAm          String   @default("")
+  coreValuesAm      String[] @default([])
+  philosophyAm      String   @default("")
+  objectivesAm      String[] @default([])
+  communityImpactAm String   @default("")
+  ambitionsAm       String   @default("")
+  paymentInstructionsAm String @default("")
   supporterCount  Int?
   supporterCountConfirmed Boolean @default(false)
   email           String?
@@ -167,6 +180,7 @@ model Team {
   ageCategory  String
   order        Int      @default(0)
   intro        String   @default("")
+  introAm      String   @default("")
   photoUrl     String?
   competition  String?
   trainingInfo String?

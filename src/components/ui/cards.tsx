@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { formatDate, formatTime, POSITION_LABEL } from "@/lib/site";
 import { TiltCard } from "./motion";
+import { getT } from "@/i18n/server";
 
 type MatchLike = {
   slug: string;
@@ -20,10 +21,13 @@ type MatchLike = {
 
 const STATUS: Record<string, string> = { SCHEDULED: "Upcoming", LIVE: "Live", FULL_TIME: "Full time", POSTPONED: "Postponed", CANCELLED: "Cancelled" };
 
-export function MatchRow({ m, tone = "dark" }: { m: MatchLike; tone?: "dark" | "light" }) {
+export async function MatchRow({ m, tone = "dark" }: { m: MatchLike; tone?: "dark" | "light" }) {
+  const { t, lang } = await getT();
+  const us = t("Shiromeda Tibeb FC");
+  const teamName = m.team.name === "Main Team" ? "" : t(m.team.name);
   const played = m.status === "FULL_TIME" && m.goalsFor !== null && m.goalsAgainst !== null;
-  const home = m.isHome ? `Shiromeda Tibeb FC ${m.team.name === "Main Team" ? "" : m.team.name}`.trim() : m.opponent;
-  const away = m.isHome ? m.opponent : `Shiromeda Tibeb FC ${m.team.name === "Main Team" ? "" : m.team.name}`.trim();
+  const home = m.isHome ? `${us} ${teamName}`.trim() : m.opponent;
+  const away = m.isHome ? m.opponent : `${us} ${teamName}`.trim();
   const hs = m.isHome ? m.goalsFor : m.goalsAgainst;
   const as = m.isHome ? m.goalsAgainst : m.goalsFor;
   const outcome = played ? (m.goalsFor! > m.goalsAgainst! ? "W" : m.goalsFor! < m.goalsAgainst! ? "L" : "D") : null;
@@ -37,17 +41,17 @@ export function MatchRow({ m, tone = "dark" }: { m: MatchLike; tone?: "dark" | "
     >
       <div className="font-mono text-xs uppercase leading-relaxed tracking-[0.1em] opacity-70">
         <time dateTime={new Date(m.kickoff).toISOString()}>
-          {formatDate(m.kickoff, { day: "2-digit", month: "short" })}
+          {formatDate(m.kickoff, { day: "2-digit", month: "short" }, lang)}
           <br />
           {formatTime(m.kickoff)}
         </time>
       </div>
       <div className="min-w-0">
         <p className="eyebrow mb-1 truncate opacity-60">
-          {m.competition?.name ?? "Fixture"} · {m.team.name}
+          {t(m.competition?.name ?? "Fixture")} · {t(m.team.name)}
         </p>
         <p className="display truncate text-2xl sm:text-3xl">
-          {home} <span className="opacity-40">v</span> {away}
+          {home} <span className="opacity-40">{t("v")}</span> {away}
         </p>
         {m.venue && (
           <p className="mt-1 flex items-center gap-1.5 truncate text-xs opacity-60">
@@ -66,14 +70,14 @@ export function MatchRow({ m, tone = "dark" }: { m: MatchLike; tone?: "dark" | "
                 "grid h-7 w-7 place-items-center rounded-full font-mono text-xs font-bold text-ink",
                 outcome === "W" ? "bg-green" : outcome === "D" ? "bg-yellow" : "bg-chalk-3",
               )}
-              aria-label={outcome === "W" ? "Win" : outcome === "D" ? "Draw" : "Loss"}
+              aria-label={outcome === "W" ? t("Win") : outcome === "D" ? t("Draw") : t("Loss")}
             >
-              {outcome}
+              {lang === "am" ? (outcome === "W" ? "አሸ" : outcome === "D" ? "አቻ" : "ተሸ") : outcome}
             </span>
           </>
         ) : (
           <span className={clsx("rounded-full border px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.12em]", m.status === "LIVE" ? "border-danger text-danger" : "opacity-70")}>
-            {STATUS[m.status]}
+            {t(STATUS[m.status])}
           </span>
         )}
         <ArrowUpRight className="hidden h-5 w-5 opacity-40 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:opacity-100 sm:block" aria-hidden />
@@ -84,9 +88,10 @@ export function MatchRow({ m, tone = "dark" }: { m: MatchLike; tone?: "dark" | "
 
 type NewsLike = { slug: string; title: string; excerpt: string; coverUrl: string | null; publishedAt: Date | null; category: { name: string } | null };
 
-export function NewsCard({ a, big, tone = "light" }: { a: NewsLike; big?: boolean; tone?: "dark" | "light" }) {
+export async function NewsCard({ a, big, tone = "light" }: { a: NewsLike; big?: boolean; tone?: "dark" | "light" }) {
+  const { t, lang } = await getT();
   return (
-    <Link href={`/news/${a.slug}`} className="group flex h-full flex-col" data-cursor="Read">
+    <Link href={`/news/${a.slug}`} className="group flex h-full flex-col" data-cursor={t("Read")}>
       <div className={clsx("relative overflow-hidden rounded-[var(--radius-card)]", big ? "aspect-[16/11]" : "aspect-[4/3]", tone === "light" ? "bg-chalk-2" : "bg-ink-3")}>
         {a.coverUrl ? (
           <Image src={a.coverUrl} alt="" fill sizes={big ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 25vw, 100vw"} className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-out)] group-hover:scale-105" />
@@ -95,8 +100,8 @@ export function NewsCard({ a, big, tone = "light" }: { a: NewsLike; big?: boolea
         )}
       </div>
       <div className="mt-4 flex items-center gap-3 font-mono text-[0.68rem] uppercase tracking-[0.12em] opacity-60">
-        {a.category && <span>{a.category.name}</span>}
-        {a.publishedAt && <time dateTime={new Date(a.publishedAt).toISOString()}>{formatDate(a.publishedAt)}</time>}
+        {a.category && <span>{t(a.category.name)}</span>}
+        {a.publishedAt && <time dateTime={new Date(a.publishedAt).toISOString()}>{formatDate(a.publishedAt, undefined, lang)}</time>}
       </div>
       <h3 className={clsx("display mt-2 transition-colors group-hover:text-sky-deep", big ? "text-4xl sm:text-5xl" : "text-2xl sm:text-3xl")}>{a.title}</h3>
       {big && a.excerpt && <p className="mt-3 max-w-xl opacity-70">{a.excerpt}</p>}
@@ -106,9 +111,10 @@ export function NewsCard({ a, big, tone = "light" }: { a: NewsLike; big?: boolea
 
 type PlayerLike = { slug: string; fullName: string; photoUrl: string | null; showPhoto: boolean; jerseyNumber: number | null; position: string | null; team: { name: string } | null };
 
-export function PlayerCard({ p }: { p: PlayerLike }) {
+export async function PlayerCard({ p }: { p: PlayerLike }) {
+  const { t } = await getT();
   return (
-    <Link href={`/players/${p.slug}`} className="block" data-cursor="View">
+    <Link href={`/players/${p.slug}`} className="block" data-cursor={t("View")}>
       <TiltCard className="overflow-hidden rounded-[var(--radius-card)] bg-ink-3">
         <div className="relative aspect-[3/4]">
           {p.photoUrl && p.showPhoto ? (
@@ -125,7 +131,7 @@ export function PlayerCard({ p }: { p: PlayerLike }) {
             </span>
           )}
           <div className="absolute inset-x-0 bottom-0 p-5" style={{ transform: "translateZ(30px)" }}>
-            <p className="eyebrow text-sky">{[p.position && POSITION_LABEL[p.position], p.team?.name].filter(Boolean).join(" · ")}</p>
+            <p className="eyebrow text-sky">{[p.position && t(POSITION_LABEL[p.position]), p.team?.name && t(p.team.name)].filter(Boolean).join(" · ")}</p>
             <p className="display mt-1 text-3xl text-chalk">{p.fullName}</p>
           </div>
         </div>

@@ -6,11 +6,13 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Container, Eyebrow } from "@/components/ui/primitives";
 import { SplitReveal } from "@/components/ui/motion";
 import { ButtonLink } from "@/components/ui/Button";
+import { useT } from "@/i18n/client";
 
 export type Shot = { src: string; alt: string; w: number; h: number };
 
 /** Drag-to-scroll photo strip that also drifts with page scroll. */
 export function Highlights({ shots }: { shots: Shot[] }) {
+  const t = useT();
   const ref = useRef<HTMLElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -33,18 +35,18 @@ export function Highlights({ shots }: { shots: Shot[] }) {
       <Container className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div>
           <Eyebrow index="10" className="mb-6 text-chalk/70">
-            Highlights
+            {t("Highlights")}
           </Eyebrow>
-          <SplitReveal as="h2" text="Moments in the weave" className="display text-[length:var(--text-display-md)]" />
+          <SplitReveal as="h2" text={t("Moments in the weave")} className="display text-[length:var(--text-display-md)]" />
         </div>
         <ButtonLink href="/media" variant="outline" className="self-start text-chalk lg:self-auto" arrow>
-          Photos & video
+          {t("Photos & video")}
         </ButtonLink>
       </Container>
       <motion.div style={{ x }} className="max-sm:!transform-none motion-reduce:!transform-none">
         <div
           ref={strip}
-          data-cursor="Drag"
+          data-cursor={t("Drag")}
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
@@ -53,9 +55,9 @@ export function Highlights({ shots }: { shots: Shot[] }) {
         >
           {shots.map((s, i) => (
             <figure key={s.src} className={`group relative shrink-0 overflow-hidden rounded-[var(--radius-card)] ${s.w > s.h ? "aspect-[4/3] w-full sm:aspect-auto sm:h-[46vh] sm:w-[48vw] lg:w-[36vw]" : "aspect-[4/5] w-full sm:aspect-auto sm:h-[46vh] sm:w-[32vw] lg:w-[22vw]"} ${i % 2 ? "sm:mt-10" : ""} ${i >= 4 ? "max-sm:hidden" : ""}`}>
-              <Image src={s.src} alt={s.alt} fill draggable={false} sizes="(min-width:1024px) 36vw, (min-width:640px) 48vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out)] group-hover:scale-105" />
+              <Image src={s.src} alt={t(s.alt)} fill draggable={false} sizes="(min-width:1024px) 36vw, (min-width:640px) 48vw, 100vw" className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out)] group-hover:scale-105" />
               <figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-ink/90 to-transparent p-4 text-sm text-chalk/85 transition-transform duration-500 ease-[var(--ease-out)] group-hover:translate-y-0">
-                {s.alt}
+                {t(s.alt)}
               </figcaption>
             </figure>
           ))}

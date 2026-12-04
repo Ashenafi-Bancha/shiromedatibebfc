@@ -2,10 +2,12 @@ import Link from "next/link";
 import { Container, Eyebrow } from "@/components/ui/primitives";
 import { FadeIn, RevealImage, SplitReveal } from "@/components/ui/motion";
 import { ButtonLink } from "@/components/ui/Button";
+import { getT } from "@/i18n/server";
 
 type S = { slug: string; playerName: string; headline: string; photoUrl: string | null; currentClub: string | null; nationalTeam: string | null; quote: string | null; formerTeam: string | null };
 
-export function Stories({ stories }: { stories: S[] }) {
+export async function Stories({ stories }: { stories: S[] }) {
+  const { t } = await getT();
   const lead = stories[0];
   return (
     <section aria-labelledby="stories-title" className="grain relative overflow-hidden bg-ink-2 py-24 text-chalk sm:py-36">
@@ -14,19 +16,19 @@ export function Stories({ stories }: { stories: S[] }) {
         <div className="relative lg:col-span-5">
           <RevealImage
             src={lead?.photoUrl ?? "/images/alumni-gullele.webp"}
-            alt={lead ? lead.playerName : "A Shiromeda Tibeb FC alumnus holding the shirt of his new club"}
+            alt={lead ? lead.playerName : t("A Shiromeda Tibeb FC alumnus holding the shirt of his new club")}
             sizes="(min-width:1024px) 40vw, 90vw"
             className="aspect-[4/5] rounded-[var(--radius-card)]"
             parallax={8}
           />
           <div className="absolute -bottom-6 -right-3 hidden rotate-[-4deg] rounded-[var(--radius-card)] bg-yellow px-5 py-3 text-ink shadow-2xl sm:block lg:-right-10">
-            <p className="display text-2xl">From Shiromeda</p>
-            <p className="display text-2xl">to the next level</p>
+            <p className="display text-2xl">{t("From Shiromeda")}</p>
+            <p className="display text-2xl">{t("to the next level")}</p>
           </div>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
           <Eyebrow index="05" className="mb-6 text-chalk/70">
-            Success stories
+            {t("Success stories")}
           </Eyebrow>
           {lead ? (
             <>
@@ -38,7 +40,7 @@ export function Stories({ stories }: { stories: S[] }) {
               )}
               <FadeIn className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-chalk/60">
                 {lead.playerName}
-                {lead.formerTeam ? ` · Shiromeda ${lead.formerTeam}` : ""}
+                {lead.formerTeam ? ` · ${t("Shiromeda {team}", { team: t(lead.formerTeam) })}` : ""}
                 {lead.currentClub ? ` → ${lead.currentClub}` : ""}
                 {lead.nationalTeam ? ` · ${lead.nationalTeam}` : ""}
               </FadeIn>
@@ -56,23 +58,23 @@ export function Stories({ stories }: { stories: S[] }) {
               )}
               <FadeIn className="mt-10 flex flex-wrap gap-3">
                 <ButtonLink href={`/success-stories/${lead.slug}`} arrow>
-                  Read the story
+                  {t("Read the story")}
                 </ButtonLink>
                 <ButtonLink href="/success-stories" variant="outline" className="text-chalk">
-                  All success stories
+                  {t("All success stories")}
                 </ButtonLink>
               </FadeIn>
             </>
           ) : (
             <>
-              <SplitReveal as="h2" text="Success beyond the academy" className="display text-[length:var(--text-display-md)]" />
+              <SplitReveal as="h2" text={t("Success beyond the academy")} className="display text-[length:var(--text-display-md)]" />
               <FadeIn className="mt-8 max-w-xl text-lg leading-relaxed text-chalk/75">
-                Players who grew up in our shirt have gone on to Ethiopian Premier League clubs and national team set-ups. We are gathering their stories, in their own words, to show every young player in Shiromeda what the pathway can lead to.
+                {t("Players who grew up in our shirt have gone on to Ethiopian Premier League clubs and national team set-ups. We are gathering their stories, in their own words, to show every young player in Shiromeda what the pathway can lead to.")}
                 {/* TODO: confirm with client — replace with published success stories */}
               </FadeIn>
               <FadeIn className="mt-10">
                 <ButtonLink href="/success-stories" arrow>
-                  Success stories
+                  {t("Success stories")}
                 </ButtonLink>
               </FadeIn>
             </>

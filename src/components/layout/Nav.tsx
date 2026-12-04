@@ -8,9 +8,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import clsx from "clsx";
 import { NAV, NAV_SECONDARY, EASE } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/Button";
+import { useT } from "@/i18n/client";
+import { LangSwitch } from "./LangSwitch";
 
 export function Nav() {
   const pathname = usePathname();
+  const t = useT();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -43,7 +46,7 @@ export function Nav() {
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[400] focus:rounded focus:bg-yellow focus:px-4 focus:py-2 focus:text-ink">
-        Skip to content
+        {t("Skip to content")}
       </a>
       <header
         className={clsx(
@@ -53,7 +56,7 @@ export function Nav() {
         )}
       >
         <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-[1800px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
-          <Link href="/" className="relative z-[130] flex items-center gap-3" aria-label="Shiromeda Tibeb FC home">
+          <Link href="/" className="relative z-[130] flex items-center gap-3" aria-label={t("Shiromeda Tibeb FC home")}>
             <Image src="/images/crest.webp" alt="" width={44} height={44} priority className="h-10 w-10 sm:h-11 sm:w-11" />
             <span className="display hidden text-[1.35rem] leading-none tracking-[0.04em] text-chalk sm:block">
               Shiromeda <span className="text-yellow">Tibeb</span> <span className="text-sky">FC</span>
@@ -70,19 +73,20 @@ export function Nav() {
                     aria-current={active ? "page" : undefined}
                     className={clsx("link-underline py-1 text-[0.82rem] font-medium uppercase tracking-[0.12em]", active ? "text-yellow" : "text-chalk/80 hover:text-chalk")}
                   >
-                    {l.label}
+                    {t(l.label)}
                   </Link>
                 </li>
               );
             })}
           </ul>
 
-          <div className="relative z-[130] flex items-center gap-3">
+          <div className="relative z-[130] flex items-center gap-2 sm:gap-3">
             <Link href="/account" className="link-underline hidden text-[0.78rem] uppercase tracking-[0.14em] text-chalk/70 hover:text-chalk md:block">
-              Member login
+              {t("Member login")}
             </Link>
+            <LangSwitch />
             <ButtonLink href="/membership" className="hidden !px-5 !py-2.5 sm:inline-flex">
-              Join the club
+              {t("Join the club")}
             </ButtonLink>
             <button
               type="button"
@@ -91,7 +95,7 @@ export function Nav() {
               aria-controls="mobile-menu"
               className="flex h-11 w-11 flex-col items-center justify-center gap-[6px] rounded-full border border-white/20 xl:hidden"
             >
-              <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+              <span className="sr-only">{open ? t("Close menu") : t("Open menu")}</span>
               <span className={clsx("h-[2px] w-5 bg-chalk transition-transform duration-500 ease-[var(--ease-out)]", open && "translate-y-[4px] rotate-45")} />
               <span className={clsx("h-[2px] w-5 bg-chalk transition-transform duration-500 ease-[var(--ease-out)]", open && "-translate-y-[4px] -rotate-45")} />
             </button>
@@ -105,7 +109,7 @@ export function Nav() {
             id="mobile-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Site menu"
+            aria-label={t("Site menu")}
             className="fixed inset-0 z-[105] overflow-y-auto bg-ink"
             initial={{ clipPath: "circle(0% at calc(100% - 44px) 36px)" }}
             animate={{ clipPath: "circle(150% at calc(100% - 44px) 36px)" }}
@@ -114,7 +118,7 @@ export function Nav() {
           >
             <div className="tibeb-field pointer-events-none absolute inset-0 text-white/[0.035]" />
             <div className="relative mx-auto flex min-h-full max-w-xl flex-col px-5 pb-8 pt-24 sm:px-8">
-              <p className="eyebrow mb-2 text-[0.68rem] text-chalk/40">Menu</p>
+              <p className="eyebrow mb-2 text-[0.68rem] text-chalk/40">{t("Menu")}</p>
               <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
                 {[{ href: "/", label: "Home" }, ...NAV].map((l, i) => {
                   const active = l.href === "/" ? pathname === "/" : pathname === l.href || pathname.startsWith(l.href + "/");
@@ -135,7 +139,7 @@ export function Nav() {
                       >
                         <span className="flex items-center gap-3">
                           <span className={clsx("h-1.5 w-1.5 rotate-45", active ? "bg-yellow" : "bg-white/20")} aria-hidden />
-                          {l.label}
+                          {t(l.label)}
                         </span>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="opacity-40" aria-hidden>
                           <path d="M9 6l6 6-6 6" />
@@ -146,12 +150,12 @@ export function Nav() {
                 })}
               </ul>
 
-              <p className="eyebrow mb-2 mt-7 text-[0.68rem] text-chalk/40">More</p>
+              <p className="eyebrow mb-2 mt-7 text-[0.68rem] text-chalk/40">{t("More")}</p>
               <ul className="grid gap-x-6 sm:grid-cols-2">
                 {[...NAV_SECONDARY, { href: "/account", label: "Member login" }].map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} className="block py-2 text-[0.9rem] text-chalk/65 transition-colors hover:text-chalk">
-                      {l.label}
+                      {t(l.label)}
                     </Link>
                   </li>
                 ))}
@@ -159,10 +163,10 @@ export function Nav() {
 
               <div className="mt-auto grid gap-3 pt-8 sm:grid-cols-2">
                 <ButtonLink href="/membership" magnetic={false} className="w-full justify-center !py-3 text-sm">
-                  Join the community
+                  {t("Join the community")}
                 </ButtonLink>
                 <ButtonLink href="/support" variant="outline" magnetic={false} className="w-full justify-center !py-3 text-sm text-chalk">
-                  Support the club
+                  {t("Support the club")}
                 </ButtonLink>
               </div>
             </div>

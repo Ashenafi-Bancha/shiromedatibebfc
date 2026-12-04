@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, Instrument_Sans, JetBrains_Mono, Noto_Sans_Ethiopic } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
+import { getLang } from "@/i18n/server";
+import { LangProvider } from "@/i18n/client";
 import "./globals.css";
 
 const display = Big_Shoulders({ subsets: ["latin"], weight: ["700", "800", "900"], variable: "--font-big-shoulders", display: "swap", adjustFontFallback: false });
@@ -25,10 +27,13 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = await getLang();
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} ${ethiopic.variable}`} suppressHydrationWarning>
-      <body>{children}</body>
+    <html lang={lang} className={`${display.variable} ${sans.variable} ${mono.variable} ${ethiopic.variable}`} suppressHydrationWarning>
+      <body>
+        <LangProvider lang={lang}>{children}</LangProvider>
+      </body>
     </html>
   );
 }

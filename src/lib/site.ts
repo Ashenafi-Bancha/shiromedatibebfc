@@ -20,9 +20,9 @@ export const NAV_SECONDARY = [
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
-export function formatDate(d: Date | string | null | undefined, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }) {
+export function formatDate(d: Date | string | null | undefined, opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" }, lang: "en" | "am" = "en") {
   if (!d) return "";
-  return new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Addis_Ababa", ...opts }).format(new Date(d));
+  return new Intl.DateTimeFormat(lang === "am" ? "am-ET" : "en-GB", { timeZone: "Africa/Addis_Ababa", ...opts }).format(new Date(d));
 }
 
 export function formatTime(d: Date | string) {

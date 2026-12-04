@@ -41,6 +41,23 @@ export function SettingsForm({ v }: { v: Record<string, string> }) {
         <TextArea name="ambitions" label="Future ambitions" defaultValue={s.ambitions} state={state} />
       </fieldset>
       <fieldset className={section}>
+        <legend className="sr-only">Amharic texts</legend>
+        <p className={h}>Amharic texts · አማርኛ</p>
+        <p className="-mt-2 text-sm text-chalk/55 md:col-span-2">Shown when a visitor switches the website to አማርኛ. Leave a box empty to show the English text instead.</p>
+        <Field name="heroHeadlineAm" label="Hero headline (Amharic)" defaultValue={s.heroHeadlineAm} state={state} className="md:col-span-2" hint="End each idea with ። to put it on its own line." />
+        <TextArea name="heroIntroAm" label="Hero introduction (Amharic)" defaultValue={s.heroIntroAm} state={state} rows={3} className="md:col-span-2" />
+        <TextArea name="introTextAm" label="Club introduction (Amharic)" defaultValue={s.introTextAm} state={state} className="md:col-span-2" />
+        <TextArea name="historyAm" label="History (Amharic)" defaultValue={s.historyAm} state={state} rows={6} className="md:col-span-2" />
+        <TextArea name="missionAm" label="Mission (Amharic)" defaultValue={s.missionAm} state={state} rows={3} />
+        <TextArea name="visionAm" label="Vision (Amharic)" defaultValue={s.visionAm} state={state} rows={3} />
+        <TextArea name="coreValuesAm" label="Core values (Amharic)" defaultValue={s.coreValuesAm} state={state} hint="One per line" />
+        <TextArea name="objectivesAm" label="Objectives (Amharic)" defaultValue={s.objectivesAm} state={state} hint="One per line" />
+        <TextArea name="philosophyAm" label="Development philosophy (Amharic)" defaultValue={s.philosophyAm} state={state} className="md:col-span-2" />
+        <TextArea name="communityImpactAm" label="Community impact (Amharic)" defaultValue={s.communityImpactAm} state={state} />
+        <TextArea name="ambitionsAm" label="Future ambitions (Amharic)" defaultValue={s.ambitionsAm} state={state} />
+        <TextArea name="paymentInstructionsAm" label="Extra payment note (Amharic)" defaultValue={s.paymentInstructionsAm} state={state} rows={3} className="md:col-span-2" />
+      </fieldset>
+      <fieldset className={section}>
         <legend className="sr-only">Contact & social</legend>
         <p className={h}>Contact & social</p>
         <Field name="email" label="Email" type="email" defaultValue={s.email} state={state} />

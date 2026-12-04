@@ -29,6 +29,8 @@ import { Highlights } from "@/components/sections/home/Highlights";
 import { ContactCta } from "@/components/sections/home/ContactCta";
 import { CLUB_PHOTOS } from "@/lib/club-photos";
 import { SITE_URL, MOTTO_AM, MOTTO_EN } from "@/lib/site";
+import { getLang } from "@/i18n/server";
+import { pick } from "@/i18n";
 
 export const revalidate = 60;
 
@@ -52,6 +54,7 @@ export default async function HomePage() {
     getSponsors(),
     getSupporters(),
   ]);
+  const lang = await getLang();
 
   const founded = settings?.foundedLabel ?? "2004 E.C.";
   // Figure supplied by the club in the brief (1,000+), shown until staff change it. TODO: confirm with client.
@@ -60,15 +63,15 @@ export default async function HomePage() {
   const nextMain = mainTeam ? upcoming.find((m) => m.team.slug === mainTeam.slug) : undefined;
 
   const blocks: Record<string, ReactNode> = {
-    hero: <Hero headline={settings?.heroHeadline ?? "Developing Talent. Building Futures. Inspiring Football."} intro={settings?.heroIntro ?? ""} founded={founded} />,
+    hero: <Hero headline={pick(lang, settings?.heroHeadline ?? "Developing Talent. Building Futures. Inspiring Football.", settings?.heroHeadlineAm)} intro={pick(lang, settings?.heroIntro ?? "", settings?.heroIntroAm)} founded={founded} />,
     intro: (
       <>
-        <Intro text={settings?.introText ?? ""} supporters={supportersCount} teamCount={teams.length || 6} founded={founded} />
+        <Intro text={pick(lang, settings?.introText ?? "", settings?.introTextAm)} supporters={supportersCount} teamCount={teams.length || 6} founded={founded} />
         <Motto amharic={settings ? settings.mottoAmharic : MOTTO_AM} english={settings ? settings.motto : MOTTO_EN} />
       </>
     ),
-    pathway: teams.length ? <Pathway teams={teams} /> : null,
-    mainTeam: <MainTeam intro={mainTeam?.intro ?? ""} competition={mainTeam?.competition ?? "Addis Ababa League"} next={nextMain ? { opponent: nextMain.opponent, kickoff: nextMain.kickoff, venue: nextMain.venue, slug: nextMain.slug } : null} />,
+    pathway: teams.length ? <Pathway teams={teams.map((t) => ({ ...t, intro: pick(lang, t.intro, t.introAm) }))} /> : null,
+    mainTeam: <MainTeam intro={pick(lang, mainTeam?.intro ?? "", mainTeam?.introAm)} competition={mainTeam?.competition ?? "Addis Ababa League"} next={nextMain ? { opponent: nextMain.opponent, kickoff: nextMain.kickoff, venue: nextMain.venue, slug: nextMain.slug } : null} />,
     players: <Players players={players} />,
     stories: <Stories stories={stories} />,
     matches: <MatchCentre upcoming={upcoming} results={results} />,

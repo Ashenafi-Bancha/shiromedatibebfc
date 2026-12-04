@@ -223,6 +223,16 @@ const settingsSchema = z.object({
   telegram: urlOrNull,
   x: urlOrNull,
   paymentInstructions: z.string().trim().max(3000),
+  heroHeadlineAm: z.string().trim().max(200),
+  heroIntroAm: z.string().trim().max(600),
+  introTextAm: z.string().trim().max(3000),
+  historyAm: z.string().trim().max(8000),
+  missionAm: z.string().trim().max(1000),
+  visionAm: z.string().trim().max(1000),
+  philosophyAm: z.string().trim().max(2000),
+  communityImpactAm: z.string().trim().max(2000),
+  ambitionsAm: z.string().trim().max(2000),
+  paymentInstructionsAm: z.string().trim().max(3000),
   cbeAccount: z.string().trim().regex(/^[0-9 ]{0,30}$/, "Digits only").transform((v) => v.replace(/\s/g, "")),
   telebirrNumber: z.string().trim().regex(/^\+?[0-9 ]{0,20}$/, "Digits only").transform((v) => v.replace(/\s/g, "")),
   seoTitle: z.string().trim().max(70).transform((v) => v || null),
@@ -236,7 +246,7 @@ export async function saveSettings(_: FormState, fd: FormData): Promise<FormStat
   if (!parsed.success) return fromZod(parsed.error, values);
   await db.siteSettings.update({
     where: { id: 1 },
-    data: { ...parsed.data, coreValues: lines(fd.get("coreValues")), objectives: lines(fd.get("objectives")), supporterCountConfirmed: fd.get("supporterCountConfirmed") === "on" },
+    data: { ...parsed.data, coreValues: lines(fd.get("coreValues")), objectives: lines(fd.get("objectives")), coreValuesAm: lines(fd.get("coreValuesAm")), objectivesAm: lines(fd.get("objectivesAm")), supporterCountConfirmed: fd.get("supporterCountConfirmed") === "on" },
   });
   await audit(user.id, "settings.update", "SiteSettings", "1");
   revalidatePath("/", "layout");

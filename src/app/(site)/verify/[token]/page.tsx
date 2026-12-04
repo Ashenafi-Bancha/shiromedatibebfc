@@ -6,12 +6,14 @@ import { rateLimit } from "@/server/rate-limit";
 import { Container } from "@/components/ui/primitives";
 import { STATUS_LABEL } from "@/server/membership";
 import { formatDate } from "@/lib/site";
+import { getT } from "@/i18n/server";
 
 export const metadata: Metadata = { title: "Membership verification", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function VerifyPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
+  const { t, lang } = await getT();
   const allowed = await safe(() => rateLimit("verify", 60, 600), true);
   const valid = /^[A-Za-z0-9_-]{16,64}$/.test(token);
   // Only safe fields are selected. Phone, email, address and photo never leave the server here.
@@ -26,29 +28,29 @@ export default async function VerifyPage({ params }: { params: Promise<{ token: 
       <Container className="max-w-xl">
         <div className="relative overflow-hidden rounded-[var(--radius-card)] border border-white/10 bg-ink-2 p-8 text-center">
           <div className="tibeb-border absolute inset-x-0 top-0" aria-hidden />
-          <Image src="/images/crest.webp" alt="Shiromeda Tibeb FC" width={72} height={72} className="mx-auto" />
+          <Image src="/images/crest.webp" alt={t("Shiromeda Tibeb FC")} width={72} height={72} className="mx-auto" />
           {!allowed ? (
-            <p className="mt-6">Too many checks from your connection. Try again in a few minutes.</p>
+            <p className="mt-6">{t("Too many checks from your connection. Try again in a few minutes.")}</p>
           ) : !m ? (
             <>
               <ShieldX className="mx-auto mt-6 h-14 w-14 text-danger" aria-hidden />
-              <h1 className="display mt-4 text-4xl">Not recognised</h1>
-              <p className="mt-3 text-chalk/70">This code does not match a Shiromeda Tibeb FC membership.</p>
+              <h1 className="display mt-4 text-4xl">{t("Not recognised")}</h1>
+              <p className="mt-3 text-chalk/70">{t("This code does not match a Shiromeda Tibeb FC membership.")}</p>
             </>
           ) : (
             <>
               {isValid ? <ShieldCheck className="mx-auto mt-6 h-14 w-14 text-green" aria-hidden /> : <ShieldX className="mx-auto mt-6 h-14 w-14 text-danger" aria-hidden />}
-              <h1 className="display mt-4 text-5xl">{isValid ? "Valid member" : "Not currently valid"}</h1>
+              <h1 className="display mt-4 text-5xl">{isValid ? t("Valid member") : t("Not currently valid")}</h1>
               <dl className="mt-8 grid gap-4 text-left sm:grid-cols-2">
-                <div><dt className="eyebrow text-chalk/50">Member no.</dt><dd className="mt-1 font-mono">{m.memberNumber}</dd></div>
-                <div><dt className="eyebrow text-chalk/50">Level</dt><dd className="mt-1" style={{ color: m.level.color }}>{m.level.name}</dd></div>
-                {m.showNameOnVerify && <div className="col-span-2"><dt className="eyebrow text-chalk/50">Name</dt><dd className="display mt-1 text-3xl">{m.fullName}</dd></div>}
-                <div><dt className="eyebrow text-chalk/50">Status</dt><dd className="mt-1">{expired ? "Expired" : STATUS_LABEL[m.status]}</dd></div>
-                <div><dt className="eyebrow text-chalk/50">Valid until</dt><dd className="mt-1">{m.expiresAt ? formatDate(m.expiresAt) : "—"}</dd></div>
+                <div><dt className="eyebrow text-chalk/50">{t("Member no.")}</dt><dd className="mt-1 font-mono">{m.memberNumber}</dd></div>
+                <div><dt className="eyebrow text-chalk/50">{t("Level")}</dt><dd className="mt-1" style={{ color: m.level.color }}>{t(m.level.name)}</dd></div>
+                {m.showNameOnVerify && <div className="col-span-2"><dt className="eyebrow text-chalk/50">{t("Name")}</dt><dd className="display mt-1 text-3xl">{m.fullName}</dd></div>}
+                <div><dt className="eyebrow text-chalk/50">{t("Status")}</dt><dd className="mt-1">{t(expired ? "Expired" : STATUS_LABEL[m.status])}</dd></div>
+                <div><dt className="eyebrow text-chalk/50">{t("Valid until")}</dt><dd className="mt-1">{m.expiresAt ? formatDate(m.expiresAt, undefined, lang) : "—"}</dd></div>
               </dl>
             </>
           )}
-          <p className="mt-8 text-xs text-chalk/40">Checked {formatDate(new Date(), { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}</p>
+          <p className="mt-8 text-xs text-chalk/40">{t("Checked {date}", { date: formatDate(new Date(), { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }, lang) })}</p>
         </div>
       </Container>
     </section>
