@@ -47,7 +47,7 @@ export default async function MembershipPage() {
             ) : null}
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <RevealImage src="/images/u7-flex.webp" alt="Two young Shiromeda Tibeb players flexing on the pitch" sizes="(min-width:1024px) 40vw, 90vw" className="aspect-[4/3] rounded-[var(--radius-card)]" />
+            <RevealImage src="/images/u7-flex.webp" alt="Two young Shiromeda Tibeb FC players flexing on the pitch" sizes="(min-width:1024px) 40vw, 90vw" className="aspect-[4/3] rounded-[var(--radius-card)]" />
           </div>
         </Container>
       </section>

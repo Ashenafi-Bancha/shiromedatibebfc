@@ -19,7 +19,7 @@ export default async function TeamsPage() {
   const youth = teams.filter((t) => !t.isMainTeam);
   return (
     <>
-      <PageHero eyebrow="Teams & development" title="Six teams. One pathway." lead="Every Shiromeda Tibeb player follows the same thread: from the first touch in U7 to the Main Team in the Addis Ababa League." />
+      <PageHero eyebrow="Teams & development" title="Six teams. One pathway." lead="Every Shiromeda Tibeb FC player follows the same thread: from the first touch in U7 to the Main Team in the Addis Ababa League." />
       <section className="bg-ink pb-24 text-chalk sm:pb-32">
         <Container className="space-y-5">
           {main && (

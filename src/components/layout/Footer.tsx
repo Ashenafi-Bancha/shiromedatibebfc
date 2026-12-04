@@ -123,7 +123,7 @@ export async function Footer() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Shiromeda Tibeb FC on ${icon.title}`}
-                          className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-chalk/80 transition-colors duration-300 hover:border-yellow hover:bg-yellow hover:text-ink"
+                          className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-chalk/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-sky hover:bg-sky hover:text-ink hover:shadow-[0_8px_24px_-8px_rgba(28,182,222,0.7)] focus-visible:border-sky focus-visible:bg-sky focus-visible:text-ink"
                         >
                           {svg}
                         </a>
@@ -131,7 +131,7 @@ export async function Footer() {
                         <span
                           title={`${icon.title} — coming soon`}
                           aria-label={`${icon.title} — coming soon`}
-                          className="grid h-11 w-11 cursor-default place-items-center rounded-full border border-white/10 text-chalk/35"
+                          className="grid h-11 w-11 cursor-default place-items-center rounded-full border border-white/10 text-chalk/35 transition-colors duration-300 hover:border-sky/60 hover:text-sky"
                         >
                           {svg}
                         </span>

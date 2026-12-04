@@ -56,7 +56,7 @@ export function Nav() {
           <Link href="/" className="relative z-[130] flex items-center gap-3" aria-label="Shiromeda Tibeb FC home">
             <Image src="/images/crest.webp" alt="" width={44} height={44} priority className="h-10 w-10 sm:h-11 sm:w-11" />
             <span className="display hidden text-[1.35rem] leading-none tracking-[0.04em] text-chalk sm:block">
-              Shiromeda <span className="text-yellow">Tibeb</span>
+              Shiromeda <span className="text-yellow">Tibeb</span> <span className="text-sky">FC</span>
             </span>
           </Link>
 

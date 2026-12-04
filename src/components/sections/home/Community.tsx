@@ -18,7 +18,7 @@ export function Achievements({ items }: { items: Achievement[] }) {
           <Eyebrow className="mb-6 text-chalk/70">Honours</Eyebrow>
           <SplitReveal as="h2" text="Earned on the pitch" className="display text-[length:var(--text-display-md)]" />
           <div className="relative mt-10 aspect-[4/5] overflow-hidden rounded-[var(--radius-card)]">
-            <Image src="/images/medal-day.webp" alt="Shiromeda Tibeb players wearing medals at a stadium" fill sizes="(min-width:1024px) 30vw, 90vw" className="object-cover" />
+            <Image src="/images/medal-day.webp" alt="Shiromeda Tibeb FC players wearing medals at a stadium" fill sizes="(min-width:1024px) 30vw, 90vw" className="object-cover" />
           </div>
         </div>
         <ol className="divide-y divide-white/10 border-y border-white/10 lg:col-span-7 lg:col-start-6">
@@ -58,7 +58,7 @@ export function Community({ supporters, levels }: { supporters: number | null; l
             </FadeIn>
           </div>
           <div className="lg:col-span-5">
-            <RevealImage src="/images/youth-group.webp" alt="A group of young Shiromeda Tibeb players and friends at the training ground" sizes="(min-width:1024px) 38vw, 90vw" className="aspect-[4/3] rounded-[var(--radius-card)]" direction="right" />
+            <RevealImage src="/images/youth-group.webp" alt="A group of young Shiromeda Tibeb FC players and friends at the training ground" sizes="(min-width:1024px) 38vw, 90vw" className="aspect-[4/3] rounded-[var(--radius-card)]" direction="right" />
           </div>
         </div>
 

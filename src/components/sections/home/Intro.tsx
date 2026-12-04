@@ -42,8 +42,8 @@ export function Intro({ text, supporters, teamCount, founded }: { text: string; 
             ))}
           </dl>
           <div className="mt-12 grid gap-4 sm:grid-cols-5">
-            <RevealImage src="/images/academy-trio.webp" alt="Three young Shiromeda Tibeb academy players posing together on the pitch" sizes="(min-width:1024px) 35vw, 60vw" className="aspect-[4/3] sm:col-span-3 rounded-[var(--radius-card)]" parallax={6} />
-            <RevealImage src="/images/coach-1.webp" alt="A Shiromeda Tibeb coach on the training pitch" sizes="(min-width:1024px) 22vw, 40vw" className="aspect-[4/3] sm:col-span-2 sm:mt-16 sm:aspect-[3/4] rounded-[var(--radius-card)]" direction="left" parallax={10} />
+            <RevealImage src="/images/academy-trio.webp" alt="Three young Shiromeda Tibeb FC academy players posing together on the pitch" sizes="(min-width:1024px) 35vw, 60vw" className="aspect-[4/3] sm:col-span-3 rounded-[var(--radius-card)]" parallax={6} />
+            <RevealImage src="/images/coach-1.webp" alt="A Shiromeda Tibeb FC coach on the training pitch" sizes="(min-width:1024px) 22vw, 40vw" className="aspect-[4/3] sm:col-span-2 sm:mt-16 sm:aspect-[3/4] rounded-[var(--radius-card)]" direction="left" parallax={10} />
           </div>
           <FadeIn className="mt-10">
             <ButtonLink href="/about" variant="dark" arrow>

@@ -13,13 +13,13 @@ const EVENT_LABEL: Record<string, string> = { GOAL: "Goal", ASSIST: "Assist", YE
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const m = await getMatch((await params).slug);
   if (!m) return { title: "Match not found" };
-  return { title: `Shiromeda Tibeb ${m.team.name} v ${m.opponent}`, description: `${m.competition?.name ?? "Match"} · ${formatDate(m.kickoff)}${m.venue ? ` · ${m.venue.name}` : ""}`, alternates: { canonical: `/matches/${m.slug}` } };
+  return { title: `Shiromeda Tibeb FC ${m.team.name} v ${m.opponent}`, description: `${m.competition?.name ?? "Match"} · ${formatDate(m.kickoff)}${m.venue ? ` · ${m.venue.name}` : ""}`, alternates: { canonical: `/matches/${m.slug}` } };
 }
 
 export default async function MatchPage({ params }: { params: Promise<{ slug: string }> }) {
   const m = await getMatch((await params).slug);
   if (!m) notFound();
-  const us = `Shiromeda Tibeb${m.team.name === "Main Team" ? "" : ` ${m.team.name}`}`;
+  const us = `Shiromeda Tibeb FC${m.team.name === "Main Team" ? "" : ` ${m.team.name}`}`;
   const [home, away] = m.isHome ? [us, m.opponent] : [m.opponent, us];
   const scored = m.goalsFor !== null && m.goalsAgainst !== null;
   const [hs, as] = m.isHome ? [m.goalsFor, m.goalsAgainst] : [m.goalsAgainst, m.goalsFor];

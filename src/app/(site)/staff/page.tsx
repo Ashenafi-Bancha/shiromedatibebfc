@@ -58,7 +58,7 @@ export default async function StaffPage() {
             <div className="grid items-center gap-10 lg:grid-cols-2">
               <EmptyState title="Staff profiles coming soon" body="Profiles are published once each person has approved their information." />
               <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-card)]">
-                <Image src="/images/coach-1.webp" alt="A Shiromeda Tibeb coach on the training pitch" fill sizes="(min-width:1024px) 45vw, 90vw" className="object-cover" />
+                <Image src="/images/coach-1.webp" alt="A Shiromeda Tibeb FC coach on the training pitch" fill sizes="(min-width:1024px) 45vw, 90vw" className="object-cover" />
               </div>
             </div>
           )}

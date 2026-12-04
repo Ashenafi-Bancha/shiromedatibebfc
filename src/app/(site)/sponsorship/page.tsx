@@ -56,7 +56,7 @@ export default async function SponsorshipPage({ searchParams }: { searchParams: 
             </ul>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <RevealImage src="/images/main-team-walkout.webp" alt="Shiromeda Tibeb players walking out" sizes="(min-width:1024px) 40vw, 90vw" className="aspect-[4/5] rounded-[var(--radius-card)]" parallax={6} />
+            <RevealImage src="/images/main-team-walkout.webp" alt="Shiromeda Tibeb FC players walking out" sizes="(min-width:1024px) 40vw, 90vw" className="aspect-[4/5] rounded-[var(--radius-card)]" parallax={6} />
           </div>
         </Container>
       </section>

@@ -24,7 +24,7 @@ export default async function AboutPage() {
       <section className="surface-light py-24 sm:py-32">
         <Container className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <RevealImage src="/images/squad-lineup.webp" alt="A Shiromeda Tibeb youth squad lined up before a match" sizes="(min-width:1024px) 40vw, 90vw" className="aspect-[4/5] rounded-[var(--radius-card)]" parallax={6} />
+            <RevealImage src="/images/squad-lineup.webp" alt="A Shiromeda Tibeb FC youth squad lined up before a match" sizes="(min-width:1024px) 40vw, 90vw" className="aspect-[4/5] rounded-[var(--radius-card)]" parallax={6} />
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <Eyebrow index="01" className="mb-6">Our history</Eyebrow>
@@ -82,7 +82,7 @@ export default async function AboutPage() {
           </div>
           <div className="space-y-10 lg:col-span-5 lg:col-start-8">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-card)]">
-              <Image src="/images/coach-2.webp" alt="A Shiromeda Tibeb coach at training" fill sizes="(min-width:1024px) 35vw, 90vw" className="object-cover" />
+              <Image src="/images/coach-2.webp" alt="A Shiromeda Tibeb FC coach at training" fill sizes="(min-width:1024px) 35vw, 90vw" className="object-cover" />
             </div>
             <div>
               <h3 className="eyebrow mb-3">Community impact</h3>

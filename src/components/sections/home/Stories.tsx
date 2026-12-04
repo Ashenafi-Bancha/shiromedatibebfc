@@ -14,7 +14,7 @@ export function Stories({ stories }: { stories: S[] }) {
         <div className="relative lg:col-span-5">
           <RevealImage
             src={lead?.photoUrl ?? "/images/alumni-gullele.webp"}
-            alt={lead ? lead.playerName : "A Shiromeda Tibeb alumnus holding the shirt of his new club"}
+            alt={lead ? lead.playerName : "A Shiromeda Tibeb FC alumnus holding the shirt of his new club"}
             sizes="(min-width:1024px) 40vw, 90vw"
             className="aspect-[4/5] rounded-[var(--radius-card)]"
             parallax={8}

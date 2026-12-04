@@ -56,7 +56,7 @@ export function Loader() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.55, ease: EASE }}
             >
-              Shiromeda Tibeb
+              Shiromeda Tibeb FC
             </motion.p>
           </div>
         </motion.div>

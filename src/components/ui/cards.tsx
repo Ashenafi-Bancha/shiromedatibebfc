@@ -22,8 +22,8 @@ const STATUS: Record<string, string> = { SCHEDULED: "Upcoming", LIVE: "Live", FU
 
 export function MatchRow({ m, tone = "dark" }: { m: MatchLike; tone?: "dark" | "light" }) {
   const played = m.status === "FULL_TIME" && m.goalsFor !== null && m.goalsAgainst !== null;
-  const home = m.isHome ? `Shiromeda Tibeb ${m.team.name === "Main Team" ? "" : m.team.name}`.trim() : m.opponent;
-  const away = m.isHome ? m.opponent : `Shiromeda Tibeb ${m.team.name === "Main Team" ? "" : m.team.name}`.trim();
+  const home = m.isHome ? `Shiromeda Tibeb FC ${m.team.name === "Main Team" ? "" : m.team.name}`.trim() : m.opponent;
+  const away = m.isHome ? m.opponent : `Shiromeda Tibeb FC ${m.team.name === "Main Team" ? "" : m.team.name}`.trim();
   const hs = m.isHome ? m.goalsFor : m.goalsAgainst;
   const as = m.isHome ? m.goalsAgainst : m.goalsFor;
   const outcome = played ? (m.goalsFor! > m.goalsAgainst! ? "W" : m.goalsFor! < m.goalsAgainst! ? "L" : "D") : null;
