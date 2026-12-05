@@ -177,6 +177,9 @@ export async function Footer() {
       <Container className="flex flex-col justify-between gap-3 border-t border-white/10 py-6 text-xs text-chalk/45 sm:flex-row">
         <p>{t("© {year} Shiromeda Tibeb FC. All rights reserved.", { year: new Date().getFullYear() })}</p>
         <p className="flex gap-5">
+          <Link href="/privacy" className="hover:text-chalk">
+            {t("Privacy & terms")}
+          </Link>
           <Link href="/verify" className="hover:text-chalk">
             {t("Verify a membership")}
           </Link>

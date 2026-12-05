@@ -72,7 +72,10 @@ export function RegisterForm({ levels, preselect, instructions, cbe, telebirr }:
       <fieldset className="space-y-4">
         <legend className="display mb-6 text-4xl">4. {t("Consent")}</legend>
         <Checkbox name="terms" required state={state} label="I agree to the membership terms: contributions support the club's football activities and membership is valid once verified." />
-        <Checkbox name="privacy" required state={state} label="I agree that the club stores my details to manage my membership. They are never shown publicly or shared." /* TODO: confirm with client — link to full privacy policy */ />
+        <Checkbox name="privacy" required state={state} label="I agree that the club stores my details to manage my membership. They are never shown publicly or shared." />
+        <p className="text-sm text-weave/60">
+          <Link href="/privacy" target="_blank" className="link-underline font-semibold text-weave">{t("Read the full privacy policy and membership terms")}</Link>
+        </p>
         <Checkbox name="showName" state={state} defaultChecked label="Show my name when someone scans my member ID QR code (otherwise only the membership number and status are shown)." />
       </fieldset>
 

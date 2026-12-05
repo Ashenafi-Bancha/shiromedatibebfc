@@ -9,11 +9,11 @@ The art direction is in `DESIGN_PLAN.md`. The brief is `prompt/prompt.md` (actua
 ```
 npm install
 docker compose up -d db      # Postgres 16 on localhost:5446
-npx prisma db push
+npm run db:deploy           # create tables from prisma/migrations
 npm run db:seed              # teams, venues, sample levels, first super admin from .env
 npm run dev                  # http://localhost:3000
 ```
-Production: `npm run build && npm run start`.
+Production: `npm run build && npm run start`. The full launch guide (hosting, environment variables, backups, updates) is in `DEPLOY.md`.
 
 The first super admin account comes from `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` in `.env`. **Change both before any real deployment.** Staff sign in at `/admin/login`.
 
@@ -48,4 +48,5 @@ Nothing is invented. There are no players, results, sponsors, donations or staff
 - **Before going live:**
   - Set `NEXT_PUBLIC_SITE_URL` and a strong admin password.
   - Configure `SMTP_URL` if email notifications are wanted (in-app notifications work now).
-  - Set up backups for Postgres and `storage/uploads`.
+  - Set up backups for Postgres and `storage/uploads` (`scripts/backup.sh`, see `DEPLOY.md`).
+- **Privacy & membership terms:** the wording on `/privacy` describes what the platform does today; the club should approve it and decide a refund policy.

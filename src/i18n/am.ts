@@ -829,4 +829,14 @@ export const AM: Record<string, string> = {
   "Unsupported file type. Use JPG, PNG or WebP.": "የማይደገፍ የፋይል ዓይነት። JPG፣ PNG ወይም WebP ይጠቀሙ።",
   "Unsupported file type. Use JPG, PNG or WebP or PDF.": "የማይደገፍ የፋይል ዓይነት። JPG፣ PNG፣ WebP ወይም PDF ይጠቀሙ።",
   "The file content does not match its type.": "የፋይሉ ይዘት ከዓይነቱ ጋር አይዛመድም።",
+  // Privacy & membership terms page
+  "Your information": "የእርስዎ መረጃ",
+  "Privacy & membership terms": "የግል መረጃ ጥበቃ እና የአባልነት ደንቦች",
+  "Plain words on what the club collects, why, who can see it, and what membership means.": "ክለቡ ምን መረጃ እንደሚሰበስብ፣ ለምን እንደሆነ፣ ማን ሊያየው እንደሚችል እና አባልነት ምን ማለት እንደሆነ በግልጽ ቋንቋ።",
+  "On this page": "በዚህ ገጽ ላይ",
+  "Privacy": "የግል መረጃ ጥበቃ",
+  "Membership terms": "የአባልነት ደንቦች",
+  "Questions about your information?": "ስለ መረጃዎ ጥያቄ አለዎት?",
+  "Privacy & terms": "የግል መረጃ እና ደንቦች",
+  "Read the full privacy policy and membership terms": "ሙሉውን የግል መረጃ ጥበቃ ፖሊሲ እና የአባልነት ደንቦች ያንብቡ",
 };

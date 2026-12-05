@@ -11,6 +11,8 @@
     "db:up": "docker compose up -d db",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "backup": "bash scripts/backup.sh",
     "db:seed": "tsx --env-file=.env prisma/seed.ts",
     "images": "node scripts/optimize-images.mjs",
     "postinstall": "prisma generate"

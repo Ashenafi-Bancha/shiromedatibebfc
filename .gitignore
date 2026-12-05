@@ -8,3 +8,4 @@ storage/uploads
 next-env.d.ts
 .next-dev/
 .claude/settings.local.json
+backups
