@@ -8,6 +8,24 @@ import { Motto } from "@/components/sections/Motto";
 import { MOTTO_AM, MOTTO_EN } from "@/lib/site";
 import { getT } from "@/i18n/server";
 import { pick } from "@/i18n";
+import { Award, Handshake, Rocket, Shield, Sparkles, Sprout, Users, type LucideIcon } from "lucide-react";
+
+// Descriptions for the club's core values, keyed by the English value name set in Admin → Settings.
+// A value without an entry here shows as a badge without a description.
+// TODO: confirm with client — the descriptions are drafted from the club's brief.
+const VALUE_META: Record<string, { icon: LucideIcon; body: string }> = {
+  Discipline: { icon: Shield, body: "Turning up on time, training with focus and playing by the rules." },
+  Development: { icon: Sprout, body: "Every player, at every age, gets better season after season." },
+  Community: { icon: Users, body: "A club built by Shiromeda, for Shiromeda, with families and supporters behind it." },
+  Ambition: { icon: Rocket, body: "Aiming for the Premier League and the national team, one step at a time." },
+  Excellence: { icon: Award, body: "High standards in training, in matches and in how the club is run." },
+  Respect: { icon: Handshake, body: "For teammates, opponents, referees, coaches and parents." },
+};
+const VALUE_TONES = [
+  { text: "text-chalk", badge: "bg-chalk/10 text-chalk", hover: "hover:border-chalk/40" },
+  { text: "text-yellow", badge: "bg-yellow/15 text-yellow", hover: "hover:border-yellow/50" },
+  { text: "text-sky", badge: "bg-sky/15 text-sky", hover: "hover:border-sky/50" },
+];
 
 export const metadata: Metadata = {
   title: "The Club",
@@ -46,19 +64,32 @@ export default async function AboutPage() {
           ].map((b) => (
             <FadeIn key={b.k} className="bg-ink p-8 sm:p-12">
               <p className={`eyebrow ${b.c}`}>{t(b.k)}</p>
-              <p className="display mt-5 text-3xl leading-[1.05] sm:text-4xl">{b.v}</p>
+              <p className="mt-5 text-2xl font-semibold leading-snug text-chalk sm:text-3xl">{b.v}</p>
             </FadeIn>
           ))}
         </Container>
         {coreValues.length ? (
           <Container className="mt-20">
             <Eyebrow index="02" className="mb-8 text-chalk/70">{t("Core values")}</Eyebrow>
-            <ul className="flex flex-wrap gap-x-10 gap-y-2">
-              {coreValues.map((v, i) => (
-                <FadeIn as="li" key={v} delay={i * 0.06} className="display text-[clamp(1.6rem,5.6vw,4.75rem)] text-chalk/90 [&:nth-child(3n+2)]:text-yellow [&:nth-child(3n)]:text-sky">
-                  {v}
-                </FadeIn>
-              ))}
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {coreValues.map((v, i) => {
+                const meta = VALUE_META[s?.coreValues?.[i] ?? v] ?? null;
+                const Icon = meta?.icon ?? Sparkles;
+                const tone = VALUE_TONES[i % VALUE_TONES.length];
+                return (
+                  <FadeIn as="li" key={v} delay={i * 0.06} className="group h-full">
+                    <div className={`flex h-full flex-col rounded-[var(--radius-card)] border border-white/10 bg-white/[0.03] p-6 transition-colors duration-300 sm:p-8 ${tone.hover}`}>
+                      <div className="flex items-center gap-4">
+                        <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full ${tone.badge}`}>
+                          <Icon className="h-6 w-6" aria-hidden />
+                        </span>
+                        <h3 className={`display text-[clamp(1.6rem,2.6vw,2.25rem)] ${tone.text}`}>{v}</h3>
+                      </div>
+                      {meta && <p className="mt-5 leading-relaxed text-chalk/70">{t(meta.body)}</p>}
+                    </div>
+                  </FadeIn>
+                );
+              })}
             </ul>
           </Container>
         ) : null}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { whatsappLink } from "@/lib/site";
 import { getSettings, getVenues } from "@/server/queries";
 import { Container, PageHero } from "@/components/ui/primitives";
 import { ContactForm } from "@/components/sections/forms";
@@ -34,6 +35,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <ul className="space-y-5">
               {s?.address && <li className="flex gap-3"><MapPin className="mt-1 h-5 w-5 text-sky-deep" aria-hidden />{t(s.address)}</li>}
               {s?.phone && <li className="flex gap-3"><Phone className="mt-1 h-5 w-5 text-sky-deep" aria-hidden /><a className="link-underline" href={`tel:${s.phone.replace(/\s/g, "")}`}>{s.phone}</a></li>}
+              {whatsappLink(s?.phone) && <li className="flex gap-3"><MessageCircle className="mt-1 h-5 w-5 text-sky-deep" aria-hidden /><a className="link-underline" href={whatsappLink(s?.phone)!} target="_blank" rel="noopener noreferrer">{t("WhatsApp: {phone}", { phone: s!.phone! })}</a></li>}
               {s?.email && <li className="flex gap-3"><Mail className="mt-1 h-5 w-5 text-sky-deep" aria-hidden /><a className="link-underline" href={`mailto:${s.email}`}>{s.email}</a></li>}
             </ul>
             {socials.length > 0 && (

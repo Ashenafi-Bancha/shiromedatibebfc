@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders, Instrument_Sans, JetBrains_Mono, Noto_Sans_Ethiopic } from "next/font/google";
+import { Barlow_Condensed, Instrument_Sans, JetBrains_Mono, Noto_Sans_Ethiopic } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import { getLang } from "@/i18n/server";
 import { LangProvider } from "@/i18n/client";
 import "./globals.css";
 
-const display = Big_Shoulders({ subsets: ["latin"], weight: ["700", "800", "900"], variable: "--font-big-shoulders", display: "swap", adjustFontFallback: false });
+const display = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-display-face", display: "swap" });
 const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
 const ethiopic = Noto_Sans_Ethiopic({ subsets: ["ethiopic"], weight: ["500", "700"], variable: "--font-ethiopic", display: "swap", preload: false });

@@ -874,4 +874,26 @@ export const AM: Record<string, string> = {
   "U17 players during a match": "ከ17 ዓመት በታች ተጫዋቾች በጨዋታ ላይ",
   "The U17 squad in orange with their coach": "ብርቱካናማ ማሊያ የለበሰው ከ17 ዓመት በታች ቡድን ከአሰልጣኙ ጋር",
   "The U17 team in their orange kit": "ከ17 ዓመት በታች ቡድን ብርቱካናማ ማሊያቸውን ለብሰው",
+  // Purpose section (guiding words)
+  "Why we play": "የምንጫወትበት ምክንያት",
+  "Raising a wise generation": "ጥበበኛ ትውልድ ማፍራት",
+  "Tibeb means wisdom as well as craft. It is more than our name: it is what we set out to grow. Football is how we teach it, and everything the club does, on the pitch and off it, serves one aim.": "ጥበብ የክለባችን ስም ብቻ አይደለም፤ ልናሳድገው የተነሳነው ዓላማችንም ነው። እግር ኳስ ደግሞ የምናስተምርበት መንገድ ነው፤ ክለቡ በሜዳ ላይም ከሜዳ ውጪም የሚሰራው ሁሉ ለአንድ ዓላማ ነው።",
+  "Good character": "መልካም ባህሪ",
+  "Discipline, respect and honesty are coached as seriously as passing and shooting.": "ዲሲፕሊን፣ መከባበርና ታማኝነት እንደ ኳስ ቅብብልና ምት በትኩረት ይሰለጥናሉ።",
+  "Reverence": "ፈጣሪን መፍራት",
+  "Humble in victory, grateful in defeat, and mindful of the Creator who gives every talent.": "በድል ትሁት፣ በሽንፈት አመስጋኝ፣ ችሎታን ሁሉ የሰጠውን ፈጣሪ የሚያስብ።",
+  "Family": "ቤተሰብ",
+  "Players who honour their parents and make their families proud, on the pitch and off it.": "ወላጆቻቸውን የሚያከብሩና በሜዳ ላይም ከሜዳ ውጪም ቤተሰባቸውን የሚያኮሩ ተጫዋቾች።",
+  // Core value descriptions (About page)
+  "Turning up on time, training with focus and playing by the rules.": "በሰዓቱ መገኘት፣ በትኩረት መሰልጠንና ደንብ አክብሮ መጫወት።",
+  "Every player, at every age, gets better season after season.": "በየትኛውም ዕድሜ ያለ እያንዳንዱ ተጫዋች ከወቅት ወደ ወቅት ይሻሻላል።",
+  "A club built by Shiromeda, for Shiromeda, with families and supporters behind it.": "በሽሮሜዳ፣ ለሽሮሜዳ የተገነባ፤ ቤተሰቦችና ደጋፊዎች ከጀርባው የቆሙለት ክለብ።",
+  "Aiming for the Premier League and the national team, one step at a time.": "ደረጃ በደረጃ ፕሪሚየር ሊግንና ብሔራዊ ቡድንን ማለም።",
+  "High standards in training, in matches and in how the club is run.": "በልምምድ፣ በጨዋታና ክለቡ በሚመራበት መንገድ ከፍተኛ ደረጃ።",
+  "For teammates, opponents, referees, coaches and parents.": "ለቡድን አጋሮች፣ ለተጋጣሚዎች፣ ለዳኞች፣ ለአሰልጣኞችና ለወላጆች ክብር መስጠት።",
+  // Navigation
+  "About": "ስለ እኛ",
+  "Back": "ተመለስ",
+  "Go back to the previous page": "ወደ ቀዳሚው ገጽ ይመለሱ",
+  "WhatsApp: {phone}": "ዋትስአፕ፦ {phone}",
 };

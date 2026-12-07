@@ -26,7 +26,7 @@ Default theme: **dark** (cinematic, stadium-at-dusk) with **light "cotton" secti
 
 ## 3. Typography
 
-- **Display:** *Big Shoulders Display* (condensed, stadium signage) — oversized, uppercase, tight tracking, `clamp()` from 3rem to 13rem.
+- **Display:** *Barlow Condensed* (bold, condensed, open and readable): uppercase headings with a little line spacing so multi-line titles never crowd. Long sentences (mission, vision, guiding words) use the body font in sentence case instead.
 - **Body/UI:** *Instrument Sans* — clean, modern, readable.
 - **Ge'ez accents:** *Noto Sans Ethiopic* for ሽሮሜዳ ጥበብ / ባለ ታሪክ words used as cultural texture.
 - **Data:** *JetBrains Mono* for kickoff times, numbers and labels.

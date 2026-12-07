@@ -14,6 +14,10 @@ async function main() {
     update: {},
     create: {
       id: 1,
+      // Supplied by the club (a TikTok search for the club; swap for the profile link once confirmed).
+      tiktok: "https://www.tiktok.com/search?q=shiro%20meda%20tibeb%20fc",
+      // The club's phone, WhatsApp and telebirr share one number (confirmed by the club).
+      phone: "0941 284 797",
       heroIntro:
         "A community football club and academy from Shiromeda, Addis Ababa, raising players from their first touch at U7 to the Main Team in the Addis Ababa League.",
       introText:

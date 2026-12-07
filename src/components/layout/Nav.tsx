@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import clsx from "clsx";
-import { NAV, NAV_SECONDARY, EASE } from "@/lib/site";
+import { NAV, NAV_SECONDARY, EASE, isActive } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { useT } from "@/i18n/client";
 import { LangSwitch } from "./LangSwitch";
@@ -58,20 +58,20 @@ export function Nav() {
         <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-[1800px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
           <Link href="/" className="relative z-[130] flex items-center gap-3" aria-label={t("Shiromeda Tibeb FC home")}>
             <Image src="/images/crest.webp" alt="" width={44} height={44} priority className="h-10 w-10 sm:h-11 sm:w-11" />
-            <span className="display hidden text-[1.35rem] leading-none tracking-[0.04em] text-chalk sm:block">
+            <span className="display hidden whitespace-nowrap text-[1.35rem] leading-none tracking-[0.04em] text-chalk sm:block xl:hidden 2xl:block">
               Shiromeda <span className="text-yellow">Tibeb</span> <span className="text-sky">FC</span>
             </span>
           </Link>
 
-          <ul className="hidden items-center gap-7 xl:flex">
+          <ul className="hidden items-center gap-5 xl:flex 2xl:gap-7">
             {NAV.map((l) => {
-              const active = pathname === l.href || pathname.startsWith(l.href + "/");
+              const active = isActive(l.href, pathname);
               return (
                 <li key={l.href}>
                   <Link
                     href={l.href}
                     aria-current={active ? "page" : undefined}
-                    className={clsx("link-underline py-1 text-[0.82rem] font-medium uppercase tracking-[0.12em]", active ? "text-yellow" : "text-chalk/80 hover:text-chalk")}
+                    className={clsx("link-underline whitespace-nowrap py-1 text-[0.78rem] font-medium uppercase tracking-[0.1em] 2xl:text-[0.82rem] 2xl:tracking-[0.12em]", active ? "text-yellow" : "text-chalk/80 hover:text-chalk")}
                   >
                     {t(l.label)}
                   </Link>
@@ -81,7 +81,7 @@ export function Nav() {
           </ul>
 
           <div className="relative z-[130] flex items-center gap-2 sm:gap-3">
-            <Link href="/account" className="link-underline hidden text-[0.78rem] uppercase tracking-[0.14em] text-chalk/70 hover:text-chalk md:block">
+            <Link href="/account" className="link-underline hidden whitespace-nowrap text-[0.78rem] uppercase tracking-[0.14em] text-chalk/70 hover:text-chalk md:block xl:hidden 2xl:block">
               {t("Member login")}
             </Link>
             <LangSwitch />
@@ -120,8 +120,8 @@ export function Nav() {
             <div className="relative mx-auto flex min-h-full max-w-xl flex-col px-5 pb-8 pt-24 sm:px-8">
               <p className="eyebrow mb-2 text-[0.68rem] text-chalk/40">{t("Menu")}</p>
               <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-                {[{ href: "/", label: "Home" }, ...NAV].map((l, i) => {
-                  const active = l.href === "/" ? pathname === "/" : pathname === l.href || pathname.startsWith(l.href + "/");
+                {NAV.map((l, i) => {
+                  const active = isActive(l.href, pathname);
                   return (
                     <motion.li
                       key={l.href}

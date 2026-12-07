@@ -19,7 +19,7 @@
   --color-mute: #8b958e;
   --color-danger: #ff5a4e;
 
-  --font-display: var(--font-big-shoulders), var(--font-ethiopic), "Arial Narrow", sans-serif;
+  --font-display: var(--font-display-face), var(--font-ethiopic), "Arial Narrow", sans-serif;
   --font-sans: var(--font-instrument), var(--font-ethiopic), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
   --font-ethiopic: var(--font-ethiopic), "Nyala", serif;
@@ -105,10 +105,10 @@ body {
 /* Display type */
 .display {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: -0.012em;
-  line-height: 0.86;
+  letter-spacing: 0.005em;
+  line-height: 0.95;
 }
 .eyebrow {
   font-family: var(--font-mono);
