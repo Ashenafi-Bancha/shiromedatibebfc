@@ -8,6 +8,8 @@ import { MatchRow, PlayerCard } from "@/components/ui/cards";
 import { ButtonLink } from "@/components/ui/Button";
 import { getT } from "@/i18n/server";
 import { pick } from "@/i18n";
+import { MediaWall } from "@/components/sections/MediaWall";
+import { TEAM_HERO, teamPhotos } from "@/lib/team-photos";
 
 export const revalidate = 120;
 
@@ -18,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${t.name} — ${t.ageCategory}`,
     description: t.intro || `Squad, fixtures and results for Shiromeda Tibeb FC ${t.name}.`,
     alternates: { canonical: `/teams/${t.slug}` },
-    openGraph: t.photoUrl ? { images: [t.photoUrl] } : undefined,
+    openGraph: (t.photoUrl ?? TEAM_HERO[t.slug]) ? { images: [t.photoUrl ?? TEAM_HERO[t.slug]] } : undefined,
   };
 }
 
@@ -40,12 +42,23 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
       }
     : null;
   const coaches = team.staff;
-  const media = team.galleries.flatMap((g) => g.media);
+  const hero = team.photoUrl ?? TEAM_HERO[team.slug] ?? null;
+  const teamName = t(team.name);
+  // The club's own team photos first, then any photos staff add to this team's galleries in the admin.
+  const gallery = [
+    ...teamPhotos(team.slug)
+      .filter((p) => p.src !== hero)
+      .map((p) => ({ src: p.src, alt: p.alt ? t(p.alt) : t("{team} players", { team: teamName }) })),
+    ...team.galleries
+      .flatMap((g) => g.media)
+      .filter((m) => m.kind === "PHOTO")
+      .map((m) => ({ src: m.url, alt: m.alt || m.caption || teamName })),
+  ];
 
   return (
     <>
       <section className="grain relative isolate flex min-h-[86svh] items-end overflow-hidden bg-ink text-chalk">
-        {team.photoUrl && <Image src={team.photoUrl} alt={t("{team} team photo", { team: t(team.name) })} fill priority sizes="100vw" className="-z-10 object-cover" />}
+        {hero && <Image src={hero} alt={t("{team} team photo", { team: teamName })} fill priority sizes="100vw" className="-z-10 object-cover" />}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/50 to-ink/20" />
         <Container className="relative z-[2] pb-16 pt-40">
           <Eyebrow className="mb-6 text-chalk/75">{t(team.isMainTeam ? team.competition ?? "Senior team" : team.ageCategory)}</Eyebrow>
@@ -140,17 +153,14 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
         </section>
       )}
 
-      {media.length > 0 && (
-        <section className="bg-ink py-20 text-chalk">
+      {gallery.length > 0 && (
+        <section aria-labelledby="team-gallery" className="bg-ink py-20 text-chalk sm:py-28">
           <Container>
-            <h2 className="display text-5xl">{t("Gallery")}</h2>
-            <div className="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
-              {media.filter((m) => m.kind === "PHOTO").map((m) => (
-                <div key={m.id} className="relative aspect-square overflow-hidden rounded-[var(--radius-card)]">
-                  <Image src={m.url} alt={m.alt || m.caption || team.name} fill sizes="25vw" className="object-cover" />
-                </div>
-              ))}
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="team-gallery" className="display text-[length:var(--text-display-md)]">{t("Gallery")}</h2>
+              <p className="eyebrow text-chalk/55">{t("{count} photos", { count: gallery.length })}</p>
             </div>
+            <MediaWall photos={gallery} />
           </Container>
         </section>
       )}
