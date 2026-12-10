@@ -36,7 +36,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const pendingReview = (byStatus.PAYMENT_SUBMITTED ?? 0) + (byStatus.UNDER_REVIEW ?? 0) + (byStatus.RENEWAL_PENDING ?? 0);
 
   const warnings: { text: string; href?: string }[] = [];
-  if (c("settings.manage") && !settings?.supporterCountConfirmed) warnings.push({ text: "The public supporter figure (1,000+) is not confirmed yet. Confirm or change it in settings.", href: "/admin/settings" });
+  if (c("settings.manage") && settings?.supporterCount && !settings.supporterCountConfirmed) warnings.push({ text: `The public supporter figure (${settings.supporterCount.toLocaleString("en-US")}+) is not confirmed yet. Confirm or change it in settings.`, href: "/admin/settings" });
   if (sampleLevels) warnings.push({ text: `${sampleLevels} membership level(s) still use sample fees and benefits. Confirm them before launch.`, href: "/admin/content/levels" });
   if (c("players.manage") && players === 0) warnings.push({ text: "No player profiles yet. Add players only with confirmed details and parental consent for youth players.", href: "/admin/content/players/new" });
 

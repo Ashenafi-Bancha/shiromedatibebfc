@@ -19,7 +19,7 @@ function ImageField({ f, value, state }: { f: FieldDef; value: string; state: Fo
           {showPreview ? <Image src={url} alt="" fill sizes="120px" className="object-cover" unoptimized={url.startsWith("/api/")} /> : <span className="grid h-full place-items-center text-xs text-chalk/40">No image</span>}
         </div>
         <div className="space-y-3">
-          <Field name={`${f.name}__file`} label="Upload (JPG, PNG or WebP, max 5 MB)" type="file" accept="image/jpeg,image/png,image/webp" />
+          <Field name={`${f.name}__file`} label="Upload (JPG, PNG or WebP, max 8 MB)" type="file" accept="image/jpeg,image/png,image/webp" />
           <Field name={f.name} label="…or image path / link" defaultValue={value} state={state} onChange={(e) => setUrl(e.target.value)} hint={f.hint ?? "An upload replaces this value."} />
         </div>
       </div>

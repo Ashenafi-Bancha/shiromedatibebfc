@@ -38,6 +38,21 @@ On App Hosting the build and start commands are detected automatically (`npm run
 
 The seed is safe to run again: it only creates what is missing and never overwrites what the club has edited.
 
+**VPS: put a web server in front.** Run the app on a local port and let Nginx (or Caddy) handle HTTPS and pass requests to it. The rate limits on sign-in and the forms count requests per visitor, so the web server must tell the app the visitor's real address. With Nginx:
+
+```
+location / {
+    proxy_pass http://127.0.0.1:3000;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    client_max_body_size 10m;   # uploads go up to 8 MB
+}
+```
+
+Keep port 3000 closed to the internet (firewall), so every request goes through Nginx.
+
 ## 4. After the site is up
 
 1. Point the domain to the host and check that HTTPS works.

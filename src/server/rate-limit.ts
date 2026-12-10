@@ -2,9 +2,15 @@ import "server-only";
 import { headers } from "next/headers";
 import { db } from "./db";
 
+/**
+ * The visitor's IP as seen by the hosting proxy. X-Real-IP is set by the proxy itself; otherwise the
+ * LAST X-Forwarded-For entry is the one the proxy added. The first entry is whatever the browser
+ * sent, so trusting it would let anyone dodge the rate limits by inventing a new address each time.
+ */
 export async function clientIp() {
   const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "local";
+  const forwarded = h.get("x-forwarded-for")?.split(",").map((s) => s.trim()).filter(Boolean) ?? [];
+  return h.get("x-real-ip")?.trim() || forwarded[forwarded.length - 1] || "local";
 }
 
 /** Fixed-window rate limit stored in Postgres, so it holds across serverless instances. */

@@ -28,6 +28,8 @@ export async function createSession(userId: string) {
   const token = randomBytes(32).toString("base64url");
   const expiresAt = new Date(Date.now() + SESSION_DAYS * 864e5);
   const ua = (await headers()).get("user-agent")?.slice(0, 200) ?? null;
+  // Housekeeping: drop expired sessions so the table doesn't grow forever.
+  await db.session.deleteMany({ where: { expiresAt: { lt: new Date() } } }).catch(() => {});
   await db.session.create({ data: { tokenHash: hashToken(token), userId, expiresAt, userAgent: ua } });
   await db.user.update({ where: { id: userId }, data: { lastLoginAt: new Date() } });
   (await cookies()).set(COOKIE, token, {

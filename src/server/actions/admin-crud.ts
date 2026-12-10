@@ -91,7 +91,14 @@ async function parseField(r: ResourceDef, f: FieldDef, fd: FormData): Promise<un
         }
       }
       if (!str) return empty();
-      if (!/^(\/[\w\-./]+|https:\/\/[^\s"'<>]+)$/.test(str)) throw new FieldError(f.name, "Use an uploaded file, a site path (/images/…) or an https:// link");
+      // Images are shown with next/image, which only serves this site's own files: an outside image
+      // link would break the page. Outside links are allowed only for videos (a YouTube link in Media).
+      const isVideo = r.model === "media" && fd.get("kind") === "VIDEO";
+      if (isVideo) {
+        if (!/^https:\/\/[^\s"'<>]+$/.test(str)) throw new FieldError(f.name, "Paste the full video link, starting with https://");
+        return str.slice(0, 500);
+      }
+      if (!/^\/(?!\/)[\w\-./]+$/.test(str)) throw new FieldError(f.name, "Upload the image here, or use a site path such as /images/…");
       return str;
     }
     case "url": {

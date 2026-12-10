@@ -317,5 +317,6 @@ export async function bulkMembershipStatus(fd: FormData) {
   const due = await db.membership.findMany({ where: { status: "ACTIVE", expiresAt: { lt: new Date() } }, select: { id: true } });
   for (const m of due) await db.$transaction((tx) => transition(tx, m.id, "EXPIRED" as MembershipStatus, user.id, "Expired automatically"));
   await audit(user.id, "membership.expire-due", "Membership", undefined, { count: due.length });
-  back(String(fd.get("back") ?? "/admin/members"), `${due.length} membership(s) marked expired.`);
+  const to = String(fd.get("back") ?? "");
+  back(to.startsWith("/admin/members") ? to : "/admin/members", `${due.length} membership(s) marked expired.`);
 }
