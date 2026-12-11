@@ -48,5 +48,5 @@ Nothing is invented. There are no players, results, sponsors, donations or staff
 - **Before going live:**
   - Set `NEXT_PUBLIC_SITE_URL` and a strong admin password.
   - Configure `SMTP_URL` if email notifications are wanted (in-app notifications work now).
-  - Set up backups for Postgres and `storage/uploads` (`scripts/backup.sh`, see `DEPLOY.md`).
+  - Hosting is AletCloud App Hosting: uploads go to an AletCloud Object Storage bucket (`S3_*` settings), and the managed database needs automatic backups on. See `DEPLOY.md`.
 - **Privacy & membership terms:** the wording on `/privacy` describes what the platform does today; the club should approve it and decide a refund policy.
