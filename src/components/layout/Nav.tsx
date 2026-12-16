@@ -56,14 +56,14 @@ export function Nav() {
         )}
       >
         <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-[1800px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
-          <Link href="/" className="relative z-[130] flex items-center gap-3" aria-label={t("Shiromeda Tibeb FC home")}>
+          <Link href="/" className="relative z-[130] flex shrink-0 items-center gap-3" aria-label={t("Shiromeda Tibeb FC home")}>
             <Image src="/images/crest.webp" alt="" width={44} height={44} priority className="h-10 w-10 sm:h-11 sm:w-11" />
             <span className="display hidden whitespace-nowrap text-[1.35rem] leading-none tracking-[0.04em] text-chalk sm:block xl:hidden 2xl:block">
               Shiromeda <span className="text-yellow">Tibeb</span> <span className="text-sky">FC</span>
             </span>
           </Link>
 
-          <ul className="hidden items-center gap-5 xl:flex 2xl:gap-7">
+          <ul className="hidden min-w-0 items-center gap-5 xl:flex min-[1680px]:gap-7">
             {NAV.map((l) => {
               const active = isActive(l.href, pathname);
               return (
@@ -71,7 +71,7 @@ export function Nav() {
                   <Link
                     href={l.href}
                     aria-current={active ? "page" : undefined}
-                    className={clsx("link-underline whitespace-nowrap py-1 text-[0.78rem] font-medium uppercase tracking-[0.1em] 2xl:text-[0.82rem] 2xl:tracking-[0.12em]", active ? "text-yellow" : "text-chalk/80 hover:text-chalk")}
+                    className={clsx("link-underline whitespace-nowrap py-1 text-[0.78rem] font-medium uppercase tracking-[0.1em] min-[1680px]:text-[0.82rem] min-[1680px]:tracking-[0.12em]", active ? "text-yellow" : "text-chalk/80 hover:text-chalk")}
                   >
                     {t(l.label)}
                   </Link>
@@ -80,7 +80,7 @@ export function Nav() {
             })}
           </ul>
 
-          <div className="relative z-[130] flex items-center gap-2 sm:gap-3">
+          <div className="relative z-[130] flex shrink-0 items-center gap-2 sm:gap-3">
             <Link href="/account" className="link-underline hidden whitespace-nowrap text-[0.78rem] uppercase tracking-[0.14em] text-chalk/70 hover:text-chalk md:block xl:hidden 2xl:block">
               {t("Member login")}
             </Link>
