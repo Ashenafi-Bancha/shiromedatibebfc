@@ -23,8 +23,18 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       }),
     [],
   );
+  // Counts of items waiting for action, shown next to the menu links.
+  const count = (perm: Parameters<typeof can>[1], q: () => Promise<number>) => (can(user.role, perm) ? safe(q, 0) : Promise.resolve(0));
+  const [payments, donations, inquiries, messages, review] = await Promise.all([
+    count("payments.verify", () => db.membershipPayment.count({ where: { status: "SUBMITTED" } })),
+    count("donations.verify", () => db.donation.count({ where: { status: "SUBMITTED" } })),
+    count("inquiries.manage", () => db.sponsorshipInquiry.count({ where: { status: "NEW" } })),
+    count("messages.manage", () => db.contactMessage.count({ where: { status: "NEW" } })),
+    count("members.view", () => db.membership.count({ where: { status: { in: ["UNDER_REVIEW", "RENEWAL_PENDING"] } } })),
+  ]);
+  const badges = { "/admin/payments": payments, "/admin/donations": donations, "/admin/inquiries": inquiries, "/admin/messages": messages, "/admin/members": review };
   return (
-    <AdminShell user={{ name: user.name, email: user.email, role: ROLE_LABELS[user.role] }} groups={groups} notifications={notifications.map((n) => ({ ...n, createdAt: n.createdAt.toISOString(), readAt: n.readAt?.toISOString() ?? null }))}>
+    <AdminShell badges={badges} user={{ name: user.name, email: user.email, role: ROLE_LABELS[user.role] }} groups={groups} notifications={notifications.map((n) => ({ ...n, createdAt: n.createdAt.toISOString(), readAt: n.readAt?.toISOString() ?? null }))}>
       {children}
     </AdminShell>
   );
